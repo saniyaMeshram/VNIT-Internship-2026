@@ -1,0 +1,28 @@
+1
+00:00:00,000 --> 00:00:07,152
+We create a reusable function called 'add_numbers'. It receives a, b as input.
+
+2
+00:00:07,152 --> 00:00:12,024
+The program calculates the value using '10' and stores it in 'x'.
+
+3
+00:00:12,024 --> 00:00:16,968
+The program calculates the value using '20' and stores it in 'y'.
+
+4
+00:00:16,968 --> 00:00:23,951
+The program calculates the value using 'add_numbers(x, y)' and stores it in 'answer'.
+
+5
+00:00:23,951 --> 00:00:29,256
+The program calculates the value using 'a + b' and stores it in 'result'.
+
+6
+00:00:29,256 --> 00:00:33,264
+The function finishes and sends the value 30 back.
+
+7
+00:00:33,264 --> 00:00:36,864
+The program displays the value stored in 'answer'.
+

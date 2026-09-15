@@ -1781,3 +1781,901 @@ def generate_video(
             temp_dir,
             ignore_errors=True
         )
+        # ============================================================
+# MAIN VIDEO GENERATOR - FAST INDUSTRY VERSION
+# ============================================================
+
+def generate_video(
+    problem_title,
+    code
+):
+    """
+    Fast and scalable video generator.
+
+    Pipeline:
+
+        Code
+          ↓
+        Execute once
+          ↓
+        Explain once
+          ↓
+        Limit/optimize visual steps
+          ↓
+        Generate English narration
+          ↓
+        Generate visual scenes
+          ↓
+        FFmpeg
+          ↓
+        Final MP4 + SRT
+
+    Important:
+    - Does NOT generate voice for every execution step.
+    - Does NOT generate hundreds of duplicate frames.
+    - Works with long execution traces much faster.
+    """
+
+    problem_title = (
+        problem_title
+        or "Code Explanation"
+    )
+
+    code = clean_text(code)
+
+    if not code:
+        raise ValueError(
+            "Code cannot be empty."
+        )
+
+    # --------------------------------------------------------
+    # OUTPUT DIRECTORY
+    # --------------------------------------------------------
+
+    output_dir = Path(
+        "generated_videos"
+    )
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    # --------------------------------------------------------
+    # SAFE FILE NAME
+    # --------------------------------------------------------
+
+    safe_title = re.sub(
+        r"[^a-zA-Z0-9_-]+",
+        "_",
+        problem_title.lower()
+    ).strip("_")
+
+    if not safe_title:
+        safe_title = "code_explanation"
+
+    final_output = (
+        output_dir
+        / f"{safe_title}_explanation.mp4"
+    )
+
+    temp_dir = tempfile.mkdtemp(
+        prefix="explainmate_fast_"
+    )
+
+    try:
+
+        # ====================================================
+        # IMPORT SERVICES
+        # ====================================================
+
+        try:
+
+            from services.execution_tracker import (
+                track_execution
+            )
+
+            from services.explanation_engine import (
+                explain_execution
+            )
+
+        except Exception as import_error:
+
+            raise RuntimeError(
+                "Could not load execution services: "
+                + str(import_error)
+            )
+
+        # ====================================================
+        # 1. EXECUTE CODE ONLY ONCE
+        # ====================================================
+
+        print(
+            "========================================"
+        )
+
+        print(
+            "EXPLAINMATE VIDEO GENERATION"
+        )
+
+        print(
+            "========================================"
+        )
+
+        print(
+            "1/6 Executing code..."
+        )
+
+        execution_result = track_execution(
+            code
+        )
+
+        if not execution_result.get(
+            "success"
+        ):
+
+            raise RuntimeError(
+                execution_result.get(
+                    "error",
+                    "Code execution failed."
+                )
+            )
+
+        original_steps = execution_result.get(
+            "steps",
+            []
+        )
+
+        if not original_steps:
+
+            raise RuntimeError(
+                "Code executed successfully but "
+                "no execution steps were generated."
+            )
+
+        print(
+            f"Execution steps: "
+            f"{len(original_steps)}"
+        )
+
+        # ====================================================
+        # 2. CREATE EXPLANATIONS ONLY ONCE
+        # ====================================================
+
+        print(
+            "2/6 Creating explanations..."
+        )
+
+        explained_result = explain_execution(
+            code,
+            execution_result
+        )
+
+        steps = explained_result.get(
+            "steps",
+            []
+        )
+
+        # ----------------------------------------------------
+        # FALLBACK
+        # ----------------------------------------------------
+
+        if not steps:
+
+            steps = []
+
+            for step in original_steps:
+
+                steps.append(
+                    {
+                        **step,
+                        "explanation":
+                            create_step_explanation(
+                                step
+                            )
+                    }
+                )
+
+        if not steps:
+
+            raise RuntimeError(
+                "No explanation steps were generated."
+            )
+
+        # ====================================================
+        # 3. OPTIMIZE LONG EXECUTION TRACE
+        # ====================================================
+
+        original_step_count = len(
+            steps
+        )
+
+        # Maximum visual scenes.
+        #
+        # Example:
+        #
+        # 39 steps  → 39 scenes
+        # 100 steps → 100 scenes
+        # 500 steps → around 120 scenes
+        # 5000 steps → around 120 scenes
+        #
+        MAX_VISUAL_STEPS = 120
+
+        if len(steps) > MAX_VISUAL_STEPS:
+
+            print(
+                f"Large execution trace detected: "
+                f"{len(steps)} steps."
+            )
+
+            first_count = 40
+            last_count = 40
+
+            middle_count = (
+                MAX_VISUAL_STEPS
+                - first_count
+                - last_count
+            )
+
+            first_steps = steps[
+                :first_count
+            ]
+
+            last_steps = steps[
+                -last_count:
+            ]
+
+            middle_source = steps[
+                first_count:
+                len(steps) - last_count
+            ]
+
+            middle_steps = []
+
+            if (
+                middle_count > 0
+                and middle_source
+            ):
+
+                interval = max(
+                    1,
+                    math.ceil(
+                        len(middle_source)
+                        / middle_count
+                    )
+                )
+
+                middle_steps = (
+                    middle_source[
+                        ::interval
+                    ][
+                        :middle_count
+                    ]
+                )
+
+            steps = (
+                first_steps
+                + middle_steps
+                + last_steps
+            )
+
+            print(
+                f"Visual timeline reduced to "
+                f"{len(steps)} scenes."
+            )
+
+        total_steps = len(
+            steps
+        )
+
+        # ====================================================
+        # 4. PREPARE EXPLANATIONS
+        # ====================================================
+
+        explanations = []
+
+        for step in steps:
+
+            explanation = step.get(
+                "explanation",
+                ""
+            )
+
+            if isinstance(
+                explanation,
+                dict
+            ):
+
+                explanation = (
+                    explanation.get(
+                        "logic"
+                    )
+                    or explanation.get(
+                        "summary"
+                    )
+                    or ""
+                )
+
+            if not explanation:
+
+                explanation = (
+                    create_step_explanation(
+                        step
+                    )
+                )
+
+            explanation = clean_text(
+                explanation
+            )
+
+            if not explanation:
+
+                explanation = (
+                    "The program is "
+                    "executing this step."
+                )
+
+            explanations.append(
+                explanation
+            )
+
+        # ====================================================
+        # 5. GENERATE ONE ENGLISH NARRATION
+        # ====================================================
+
+        print(
+            "3/6 Generating English narration..."
+        )
+
+        audio_path = os.path.join(
+            temp_dir,
+            "narration.mp3"
+        )
+
+        narration_parts = []
+
+        for index, explanation in enumerate(
+            explanations,
+            start=1
+        ):
+
+            narration_parts.append(
+                f"Step {index}. "
+                f"{explanation}"
+            )
+
+        narration_text = " ".join(
+            narration_parts
+        )
+
+        audio_created = False
+
+        if edge_tts is not None:
+
+            try:
+
+                generate_voice(
+                    narration_text,
+                    audio_path
+                )
+
+                if os.path.exists(
+                    audio_path
+                ):
+
+                    audio_created = True
+
+                    print(
+                        "English AI narration created."
+                    )
+
+            except Exception as voice_error:
+
+                print(
+                    "Voice generation warning:"
+                )
+
+                print(
+                    voice_error
+                )
+
+                print(
+                    "Continuing with silent video."
+                )
+
+        else:
+
+            print(
+                "edge-tts not available."
+            )
+
+            print(
+                "Continuing with silent video."
+            )
+
+        # ====================================================
+        # 6. CALCULATE TIMELINE
+        # ====================================================
+
+        print(
+            "4/6 Preparing synchronized timeline..."
+        )
+
+        if audio_created:
+
+            total_audio_duration = (
+                get_audio_duration(
+                    audio_path
+                )
+            )
+
+            # Safety check
+            if (
+                total_audio_duration <= 0
+                or math.isnan(
+                    total_audio_duration
+                )
+            ):
+
+                total_audio_duration = (
+                    total_steps * 2.5
+                )
+
+        else:
+
+            total_audio_duration = (
+                total_steps * 2.5
+            )
+
+        # ----------------------------------------------------
+        # Duration based on explanation length
+        # ----------------------------------------------------
+
+        text_lengths = []
+
+        for explanation in explanations:
+
+            text_lengths.append(
+                max(
+                    25,
+                    len(explanation)
+                )
+            )
+
+        total_text_length = sum(
+            text_lengths
+        )
+
+        durations = []
+
+        for text_length in text_lengths:
+
+            duration = (
+                total_audio_duration
+                * text_length
+                / total_text_length
+            )
+
+            # Minimum scene duration
+            duration = max(
+                1.5,
+                duration
+            )
+
+            durations.append(
+                duration
+            )
+
+        # ----------------------------------------------------
+        # Normalize duration
+        # ----------------------------------------------------
+
+        duration_sum = sum(
+            durations
+        )
+
+        if duration_sum > 0:
+
+            scale = (
+                total_audio_duration
+                / duration_sum
+            )
+
+            durations = [
+                duration * scale
+                for duration in durations
+            ]
+
+        # ====================================================
+        # 7. CREATE ONLY ONE IMAGE PER STEP
+        # ====================================================
+
+        print(
+            "5/6 Creating visual scenes..."
+        )
+
+        image_paths = []
+
+        captions = []
+
+        current_time = 0.0
+
+        for step_index, step in enumerate(
+            steps,
+            start=1
+        ):
+
+            explanation = explanations[
+                step_index - 1
+            ]
+
+            variables = step.get(
+                "variables",
+                {}
+            )
+
+            # ------------------------------------------------
+            # Create ONE image.
+            #
+            # Old system:
+            #
+            # 4 seconds × 24 FPS = 96 frames
+            #
+            # New system:
+            #
+            # 1 PNG image
+            #
+            # FFmpeg controls how long it stays.
+            # ------------------------------------------------
+
+            frame = create_canvas()
+
+            draw = ImageDraw.Draw(
+                frame
+            )
+
+            draw_header(
+                draw,
+                problem_title,
+                "AI-powered line-by-line explanation"
+            )
+
+            draw_code_panel(
+                draw,
+                code,
+                current_line=step.get(
+                    "line_number"
+                ),
+                x=40,
+                y=155,
+                width=710,
+                height=430
+            )
+
+            draw_explanation_panel(
+                draw,
+                explanation,
+                x=775,
+                y=155,
+                width=465,
+                height=300
+            )
+
+            # ------------------------------------------------
+            # Visual state
+            # ------------------------------------------------
+
+            state = extract_visual_state(
+                variables
+            )
+
+            if state.get(
+                "array"
+            ):
+
+                draw_array_visualization(
+                    draw,
+                    state["array"],
+                    left=state["left"],
+                    right=state["right"],
+                    mid=state["mid"],
+                    target=state["target"]
+                )
+
+            # ------------------------------------------------
+            # Variables
+            # ------------------------------------------------
+
+            draw_variables(
+                draw,
+                variables,
+                x=40,
+                y=600,
+                width=1200,
+                height=75
+            )
+
+            # ------------------------------------------------
+            # Progress
+            # ------------------------------------------------
+
+            draw_footer(
+                draw,
+                step_index,
+                total_steps
+            )
+
+            # ------------------------------------------------
+            # Save image
+            # ------------------------------------------------
+
+            image_path = os.path.join(
+                temp_dir,
+                f"scene_{step_index:04d}.png"
+            )
+
+            frame.save(
+                image_path
+            )
+
+            image_paths.append(
+                image_path
+            )
+
+            # ------------------------------------------------
+            # Caption
+            # ------------------------------------------------
+
+            scene_duration = durations[
+                step_index - 1
+            ]
+
+            captions.append(
+                {
+                    "start": current_time,
+                    "end":
+                        current_time
+                        + scene_duration,
+                    "text": explanation
+                }
+            )
+
+            current_time += (
+                scene_duration
+            )
+
+        # ====================================================
+        # 8. CREATE FFMPEG CONCAT FILE
+        # ====================================================
+
+        concat_file = os.path.join(
+            temp_dir,
+            "scenes.txt"
+        )
+
+        with open(
+            concat_file,
+            "w",
+            encoding="utf-8"
+        ) as file:
+
+            for index, image_path in enumerate(
+                image_paths
+            ):
+
+                normalized = (
+                    str(
+                        Path(
+                            image_path
+                        ).resolve()
+                    )
+                    .replace(
+                        "\\",
+                        "/"
+                    )
+                    .replace(
+                        "'",
+                        "'\\''"
+                    )
+                )
+
+                file.write(
+                    f"file '{normalized}'\n"
+                )
+
+                file.write(
+                    f"duration "
+                    f"{durations[index]:.3f}\n"
+                )
+
+            # FFmpeg concat requires the last
+            # image to be repeated.
+
+            if image_paths:
+
+                normalized = (
+                    str(
+                        Path(
+                            image_paths[-1]
+                        ).resolve()
+                    )
+                    .replace(
+                        "\\",
+                        "/"
+                    )
+                    .replace(
+                        "'",
+                        "'\\''"
+                    )
+                )
+
+                file.write(
+                    f"file '{normalized}'\n"
+                )
+
+        # ====================================================
+        # 9. CREATE VIDEO WITH FFMPEG
+        # ====================================================
+
+        ffmpeg = shutil.which(
+            "ffmpeg"
+        )
+
+        if ffmpeg is None:
+
+            raise RuntimeError(
+                "FFmpeg was not found in PATH."
+            )
+
+        silent_video = os.path.join(
+            temp_dir,
+            "visual_video.mp4"
+        )
+
+        video_command = [
+            ffmpeg,
+            "-y",
+
+            "-f",
+            "concat",
+
+            "-safe",
+            "0",
+
+            "-i",
+            concat_file,
+
+            "-r",
+            str(FPS),
+
+            "-c:v",
+            "libx264",
+
+            # Faster encoding
+            "-preset",
+            "veryfast",
+
+            "-crf",
+            "23",
+
+            "-pix_fmt",
+            "yuv420p",
+
+            silent_video
+        ]
+
+        video_result = subprocess.run(
+            video_command,
+            capture_output=True,
+            text=True
+        )
+
+        if video_result.returncode != 0:
+
+            raise RuntimeError(
+                "FFmpeg video generation failed:\n"
+                + video_result.stderr
+            )
+
+        # ====================================================
+        # 10. ADD ENGLISH VOICE
+        # ====================================================
+
+        if audio_created:
+
+            print(
+                "6/6 Merging English narration..."
+            )
+
+            merge_audio(
+                silent_video,
+                audio_path,
+                str(final_output)
+            )
+
+        else:
+
+            print(
+                "6/6 Finalizing silent video..."
+            )
+
+            shutil.copy2(
+                silent_video,
+                final_output
+            )
+
+        # ====================================================
+        # 11. CREATE CAPTIONS
+        # ====================================================
+
+        subtitle_path = (
+            output_dir
+            / f"{safe_title}_captions.srt"
+        )
+
+        create_srt(
+            captions,
+            str(subtitle_path)
+        )
+
+        # ====================================================
+        # 12. VERIFY
+        # ====================================================
+
+        if not final_output.exists():
+
+            raise RuntimeError(
+                "Video file was not created."
+            )
+
+        file_size = (
+            final_output.stat().st_size
+        )
+
+        print(
+            "========================================"
+        )
+
+        print(
+            "VIDEO GENERATION COMPLETE"
+        )
+
+        print(
+            f"Original execution steps: "
+            f"{original_step_count}"
+        )
+
+        print(
+            f"Visual scenes: "
+            f"{total_steps}"
+        )
+
+        print(
+            f"Audio: "
+            f"{'English AI Voice' if audio_created else 'Silent'}"
+        )
+
+        print(
+            f"Video size: "
+            f"{file_size / (1024 * 1024):.2f} MB"
+        )
+
+        print(
+            f"Output: "
+            f"{final_output}"
+        )
+
+        print(
+            "========================================"
+        )
+
+        return str(
+            final_output.resolve()
+        )
+
+    finally:
+
+        shutil.rmtree(
+            temp_dir,
+            ignore_errors=True
+        )

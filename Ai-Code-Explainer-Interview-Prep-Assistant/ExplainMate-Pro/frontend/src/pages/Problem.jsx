@@ -1,429 +1,261 @@
 import { useState } from "react";
 
 function Problem() {
-  const [currentStep, setCurrentStep] = useState(0);
+  const [code, setCode] = useState(
+`x = 10
+y = 20
+z = x + y
+print(z)`
+  );
 
-  const steps = [
-    {
-      line: 1,
-      code: "def binary_search(arr, target):",
-      explanation:
-        "We create a function called binary_search. It receives a sorted array and the value we want to find.",
-      visual: "We are preparing our search algorithm.",
-    },
-    {
-      line: 2,
-      code: "left = 0",
-      explanation:
-        "We start from the first element. In Python, the first array position is index 0.",
-      visual: "LEFT → index 0",
-    },
-    {
-      line: 3,
-      code: "right = len(arr) - 1",
-      explanation:
-        "We set right to the last position of the array.",
-      visual: "RIGHT → index 4",
-    },
-    {
-      line: 5,
-      code: "while left <= right:",
-      explanation:
-        "We continue searching while there is still a valid section of the array to search.",
-      visual: "Search area: indexes 0 → 4",
-    },
-    {
-      line: 6,
-      code: "mid = (left + right) // 2",
-      explanation:
-        "We calculate the middle position between left and right.",
-      visual: "MID → index 2 → value 30",
-    },
-    {
-      line: 8,
-      code: "if arr[mid] == target:",
-      explanation:
-        "Now we compare the middle value with our target value.",
-      visual: "30 == 40 → FALSE",
-    },
-    {
-      line: 11,
-      code: "elif arr[mid] < target:",
-      explanation:
-        "30 is smaller than 40, so the target must be somewhere on the right side.",
-      visual: "30 < 40 → Search RIGHT",
-    },
-    {
-      line: 12,
-      code: "left = mid + 1",
-      explanation:
-        "We move left forward. The elements before index 3 can now be ignored.",
-      visual: "New search area: indexes 3 → 4",
-    },
-    {
-      line: 5,
-      code: "while left <= right:",
-      explanation:
-        "There is still a valid search area, so we continue.",
-      visual: "Search area: indexes 3 → 4",
-    },
-    {
-      line: 6,
-      code: "mid = (left + right) // 2",
-      explanation:
-        "We calculate the middle of the new search area.",
-      visual: "MID → index 3 → value 40",
-    },
-    {
-      line: 8,
-      code: "if arr[mid] == target:",
-      explanation:
-        "The middle value is now 40. Our target is also 40.",
-      visual: "40 == 40 → TRUE 🎯",
-    },
-    {
-      line: 9,
-      code: "return mid",
-      explanation:
-        "The target has been found. We return its index, which is 3.",
-      visual: "TARGET FOUND → index 3 🎉",
-    },
-  ];
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  const array = [10, 20, 30, 40, 50];
+  const analyzeCode = async () => {
+    try {
+      setLoading(true);
+      setResult(null);
 
-  const nextStep = () => {
-    if (currentStep < steps.length - 1) {
-      setCurrentStep(currentStep + 1);
+      const response = await fetch(
+        "http://127.0.0.1:8000/analyze",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            code: code,
+            language: "python",
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || "Analysis failed");
+      }
+
+      setResult(data);
+
+    } catch (error) {
+      setResult({
+        success: false,
+        error: error.message,
+      });
+    } finally {
+      setLoading(false);
     }
   };
-
-  const previousStep = () => {
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-    }
-  };
-
-  const reset = () => {
-    setCurrentStep(0);
-  };
-
-  const step = steps[currentStep];
 
   return (
     <div className="min-h-screen bg-slate-950 text-white p-6">
 
-      {/* HEADER */}
-      <div className="max-w-7xl mx-auto mb-6">
+      <div className="max-w-7xl mx-auto">
 
-        <h1 className="text-3xl font-bold">
-          Binary Search
+        <h1 className="text-4xl font-bold mb-2">
+          ExplainMate Pro
         </h1>
 
-        <p className="text-slate-400 mt-2">
-          Learn how the algorithm works step by step.
+        <p className="text-slate-400 mb-8">
+          Understand code step-by-step in simple language.
         </p>
 
-      </div>
+        {/* CODE INPUT */}
 
-      {/* PROGRESS */}
-      <div className="max-w-7xl mx-auto mb-6">
+        <div className="bg-slate-900 rounded-xl border border-slate-700 p-5">
 
-        <div className="flex justify-between text-sm text-slate-400 mb-2">
-          <span>
-            Step {currentStep + 1} of {steps.length}
-          </span>
-
-          <span>
-            {Math.round(
-              ((currentStep + 1) / steps.length) * 100
-            )}
-            %
-          </span>
-        </div>
-
-        <div className="w-full bg-slate-800 rounded-full h-2">
-
-          <div
-            className="bg-blue-500 h-2 rounded-full transition-all"
-            style={{
-              width: `${((currentStep + 1) / steps.length) * 100}%`,
-            }}
-          />
-
-        </div>
-
-      </div>
-
-      {/* MAIN GRID */}
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-6">
-
-        {/* CODE */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-
-          <div className="p-4 border-b border-slate-800">
-
-            <h2 className="font-bold">
-              💻 Code
-            </h2>
-
-          </div>
-
-          <div className="p-5 font-mono text-sm">
-
-            {steps.map((item, index) => (
-
-              <div
-                key={index}
-                className={`flex gap-4 px-3 py-2 rounded-lg mb-1 ${
-                  index === currentStep
-                    ? "bg-blue-500/20 border border-blue-500/50"
-                    : ""
-                }`}
-              >
-
-                <span className="text-slate-500 w-6">
-                  {item.line}
-                </span>
-
-                <span
-                  className={
-                    index === currentStep
-                      ? "text-blue-300"
-                      : "text-slate-300"
-                  }
-                >
-                  {item.code}
-                </span>
-
-              </div>
-
-            ))}
-
-          </div>
-
-        </div>
-
-        {/* EXPLANATION */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-
-          <h2 className="text-xl font-bold mb-5">
-            🧑‍🏫 What is happening?
+          <h2 className="text-xl font-semibold mb-3">
+            💻 Enter Your Python Code
           </h2>
 
-          <div className="bg-blue-500/10 border border-blue-500/30 rounded-xl p-5">
+          <textarea
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            className="w-full h-72 bg-slate-950 border border-slate-700 rounded-lg p-4 font-mono text-green-400 outline-none focus:border-blue-500"
+            spellCheck="false"
+          />
 
-            <div className="text-blue-400 text-sm mb-2">
-              CURRENT LINE
-            </div>
-
-            <code className="text-white">
-              {step.code}
-            </code>
-
-          </div>
-
-          <div className="mt-5">
-
-            <h3 className="font-semibold text-slate-300 mb-2">
-              Simple Explanation
-            </h3>
-
-            <p className="text-slate-400 leading-7">
-              {step.explanation}
-            </p>
-
-          </div>
-
-          <div className="mt-5 bg-slate-800 rounded-xl p-5">
-
-            <h3 className="font-semibold mb-3">
-              👀 Visual Result
-            </h3>
-
-            <p className="text-blue-300">
-              {step.visual}
-            </p>
-
-          </div>
+          <button
+            onClick={analyzeCode}
+            disabled={loading}
+            className="mt-4 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-600 px-6 py-3 rounded-lg font-semibold"
+          >
+            {loading ? "🔄 Analyzing..." : "🧠 Analyze Code"}
+          </button>
 
         </div>
 
-      </div>
+        {/* RESULT */}
 
-      {/* ARRAY VISUALIZATION */}
-      <div className="max-w-7xl mx-auto mt-6 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        {result && result.success && (
 
-        <h2 className="text-xl font-bold mb-6">
-          📊 Array Visualization
-        </h2>
+          <div className="mt-6 space-y-6">
 
-        <div className="flex justify-center gap-3 flex-wrap">
+            {/* CONCEPTS */}
 
-          {array.map((value, index) => {
+            <div className="bg-slate-900 border border-slate-700 rounded-xl p-5">
 
-            const isTarget = value === 40;
+              <h2 className="text-xl font-semibold mb-3">
+                🧠 Detected Concepts
+              </h2>
 
-            const isMiddle =
-              (currentStep >= 4 && currentStep <= 6 && index === 2) ||
-              (currentStep >= 9 && index === 3);
+              <div className="flex flex-wrap gap-2">
 
-            const isActive =
-              currentStep >= 7 && index >= 3;
-
-            return (
-              <div
-                key={index}
-                className="text-center"
-              >
-
-                <div
-                  className={`w-20 h-20 flex items-center justify-center rounded-xl border-2 text-xl font-bold transition-all ${
-                    isTarget && currentStep >= 10
-                      ? "border-green-400 bg-green-500/20 text-green-300 scale-110"
-                      : isMiddle
-                      ? "border-yellow-400 bg-yellow-500/20 text-yellow-300 scale-110"
-                      : isActive
-                      ? "border-blue-400 bg-blue-500/20 text-blue-300"
-                      : "border-slate-700 bg-slate-800 text-slate-300"
-                  }`}
-                >
-                  {value}
-                </div>
-
-                <div className="text-xs text-slate-500 mt-2">
-                  index {index}
-                </div>
+                {result.concepts?.map((concept, index) => (
+                  <span
+                    key={index}
+                    className="bg-blue-600/20 text-blue-300 border border-blue-500/30 px-3 py-1 rounded-full"
+                  >
+                    {concept}
+                  </span>
+                ))}
 
               </div>
-            );
-          })}
 
-        </div>
+            </div>
 
-      </div>
+            {/* EXECUTION */}
 
-      {/* VARIABLES */}
-      <div className="max-w-7xl mx-auto mt-6 grid md:grid-cols-4 gap-4">
+            <div className="bg-slate-900 border border-slate-700 rounded-xl p-5">
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+              <h2 className="text-xl font-semibold mb-4">
+                ▶️ Program Execution
+              </h2>
 
-          <p className="text-slate-500 text-sm">
-            LEFT
-          </p>
+              <div className="space-y-4">
 
-          <p className="text-2xl font-bold text-blue-400">
-            {currentStep >= 7 ? "3" : "0"}
-          </p>
+                {result.execution?.steps?.map((step) => (
 
-        </div>
+                  <div
+                    key={step.step}
+                    className="border border-slate-700 rounded-lg p-4"
+                  >
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    <div className="text-blue-400 font-semibold mb-2">
+                      Step {step.step} — Line {step.line_number}
+                    </div>
 
-          <p className="text-slate-500 text-sm">
-            RIGHT
-          </p>
+                    <pre className="bg-slate-950 p-3 rounded text-green-400 font-mono">
+                      {step.code}
+                    </pre>
 
-          <p className="text-2xl font-bold text-purple-400">
-            4
-          </p>
+                    <div className="mt-3">
 
-        </div>
+                      <p className="text-slate-400 text-sm mb-2">
+                        Variables at this point:
+                      </p>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                      <pre className="bg-black p-3 rounded text-yellow-300">
+                        {JSON.stringify(
+                          step.variables,
+                          null,
+                          2
+                        )}
+                      </pre>
 
-          <p className="text-slate-500 text-sm">
-            MID
-          </p>
+                    </div>
 
-          <p className="text-2xl font-bold text-yellow-400">
-            {currentStep >= 9 ? "3" : currentStep >= 4 ? "2" : "-"}
-          </p>
+                  </div>
 
-        </div>
+                ))}
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+              </div>
 
-          <p className="text-slate-500 text-sm">
-            TARGET
-          </p>
+            </div>
 
-          <p className="text-2xl font-bold text-green-400">
-            40
-          </p>
+            {/* EXPLANATION */}
 
-        </div>
+            <div className="bg-slate-900 border border-slate-700 rounded-xl p-5">
 
-      </div>
+              <h2 className="text-xl font-semibold mb-4">
+                👩‍🏫 Beginner Explanation
+              </h2>
 
-      {/* CONTROLS */}
-      <div className="max-w-7xl mx-auto mt-6 flex justify-center gap-3">
+              <div className="space-y-5">
 
-        <button
-          onClick={previousStep}
-          disabled={currentStep === 0}
-          className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40"
-        >
-          ← Previous
-        </button>
+                {result.explanation?.steps?.map((step) => (
 
-        <button
-          onClick={reset}
-          className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700"
-        >
-          ↻ Reset
-        </button>
+                  <div
+                    key={step.step}
+                    className="border-l-4 border-blue-500 pl-4"
+                  >
 
-        <button
-          onClick={nextStep}
-          disabled={currentStep === steps.length - 1}
-          className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40"
-        >
-          Next Step →
-        </button>
+                    <div className="text-blue-400 font-semibold">
+                      Line {step.line_number}
+                    </div>
 
-      </div>
+                    <pre className="text-green-400 font-mono my-2">
+                      {step.code}
+                    </pre>
 
-      {/* COMPLEXITY */}
-      <div className="max-w-7xl mx-auto mt-6 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 className="text-lg font-semibold">
+                      {step.explanation?.summary}
+                    </h3>
 
-        <h2 className="text-xl font-bold mb-4">
-          📚 What you should remember
-        </h2>
+                    <p className="text-slate-300 mt-2">
+                      {step.explanation?.logic}
+                    </p>
 
-        <div className="grid md:grid-cols-3 gap-4">
+                    {step.explanation?.details?.length > 0 && (
 
-          <div>
-            <p className="text-slate-500 text-sm">
-              Algorithm
-            </p>
+                      <ul className="list-disc list-inside text-slate-400 mt-2">
 
-            <p className="font-semibold">
-              Binary Search
-            </p>
+                        {step.explanation.details.map(
+                          (detail, index) => (
+                            <li key={index}>
+                              {detail}
+                            </li>
+                          )
+                        )}
+
+                      </ul>
+
+                    )}
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
+            {/* OUTPUT */}
+
+            <div className="bg-black border border-slate-700 rounded-xl p-5">
+
+              <h2 className="text-green-400 font-semibold mb-3">
+                🖥️ Output
+              </h2>
+
+              <pre className="text-green-400">
+                {result.execution?.output}
+              </pre>
+
+            </div>
+
           </div>
 
-          <div>
-            <p className="text-slate-500 text-sm">
-              Time Complexity
+        )}
+
+        {/* ERROR */}
+
+        {result && !result.success && (
+
+          <div className="mt-6 bg-red-950/50 border border-red-500 rounded-xl p-5">
+
+            <h2 className="text-red-400 font-semibold">
+              ❌ Error
+            </h2>
+
+            <p className="text-red-300 mt-2">
+              {result.error}
             </p>
 
-            <p className="font-semibold text-green-400">
-              O(log n)
-            </p>
           </div>
 
-          <div>
-            <p className="text-slate-500 text-sm">
-              Space Complexity
-            </p>
-
-            <p className="font-semibold text-green-400">
-              O(1)
-            </p>
-          </div>
-
-        </div>
+        )}
 
       </div>
 
