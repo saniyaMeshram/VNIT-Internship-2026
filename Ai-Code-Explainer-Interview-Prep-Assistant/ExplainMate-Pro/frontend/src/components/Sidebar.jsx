@@ -6,6 +6,7 @@ import {
   History,
   Settings,
   BookOpen,
+  Sparkles,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -20,6 +21,11 @@ const menus = [
     title: "Editor",
     icon: Code2,
     path: "/editor",
+  },
+  {
+    title: "AI Code Generator",
+    icon: Sparkles,
+    path: "/ai-code-generator",
   },
   {
     title: "DSA Problems",

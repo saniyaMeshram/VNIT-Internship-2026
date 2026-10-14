@@ -1,0 +1,56 @@
+1
+00:00:00,000 --> 00:00:03,030
+We create a reusable function called 'factorial'. It receives n as input.
+
+2
+00:00:03,030 --> 00:00:04,982
+The program displays information on the screen.
+
+3
+00:00:04,982 --> 00:00:07,224
+The program checks whether 'n == 0 or n == 1' is true.
+
+4
+00:00:07,224 --> 00:00:10,088
+The program calculates the value using '1' and stores it in 'result'.
+
+5
+00:00:10,088 --> 00:00:12,289
+The program calls a function to perform an operation.
+
+6
+00:00:12,289 --> 00:00:15,237
+The program calculates the value using 'i' and stores it in 'result *'.
+
+7
+00:00:15,237 --> 00:00:17,437
+The program calls a function to perform an operation.
+
+8
+00:00:17,437 --> 00:00:20,385
+The program calculates the value using 'i' and stores it in 'result *'.
+
+9
+00:00:20,385 --> 00:00:22,586
+The program calls a function to perform an operation.
+
+10
+00:00:22,586 --> 00:00:25,533
+The program calculates the value using 'i' and stores it in 'result *'.
+
+11
+00:00:25,533 --> 00:00:27,734
+The program calls a function to perform an operation.
+
+12
+00:00:27,734 --> 00:00:30,682
+The program calculates the value using 'i' and stores it in 'result *'.
+
+13
+00:00:30,682 --> 00:00:32,882
+The program calls a function to perform an operation.
+
+14
+00:00:32,882 --> 00:00:35,000
+The function finishes and sends the value 120 back.
+

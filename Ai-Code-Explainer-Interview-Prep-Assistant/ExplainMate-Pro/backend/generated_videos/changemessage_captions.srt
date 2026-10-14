@@ -1,0 +1,180 @@
+1
+00:00:00,000 --> 00:00:04,542
+The program executes: <!DOCTYPE html>
+
+2
+00:00:04,542 --> 00:00:07,979
+The program executes: <html>
+
+3
+00:00:07,979 --> 00:00:11,416
+The program executes: <head>
+
+4
+00:00:11,416 --> 00:00:17,923
+The program executes: <title>ExplainMate Test</title>
+
+5
+00:00:17,923 --> 00:00:21,483
+The program executes: <style>
+
+6
+00:00:21,483 --> 00:00:24,920
+The program executes: body {
+
+7
+00:00:24,920 --> 00:00:29,954
+The program executes: font-family: Arial;
+
+8
+00:00:29,954 --> 00:00:35,110
+The program executes: background: #f4f4f4;
+
+9
+00:00:35,110 --> 00:00:39,529
+The program executes: padding: 40px;
+
+10
+00:00:39,529 --> 00:00:42,598
+The program executes: }
+
+11
+00:00:42,598 --> 00:00:46,158
+The program executes: .card {
+
+12
+00:00:46,158 --> 00:00:51,069
+The program executes: background: white;
+
+13
+00:00:51,069 --> 00:00:55,488
+The program executes: padding: 25px;
+
+14
+00:00:55,488 --> 00:01:00,644
+The program executes: border-radius: 15px;
+
+15
+00:01:00,644 --> 00:01:05,432
+The program executes: max-width: 500px;
+
+16
+00:01:05,432 --> 00:01:09,729
+The program executes: margin: auto;
+
+17
+00:01:09,729 --> 00:01:16,235
+The program calls a function to perform an operation.
+
+18
+00:01:16,235 --> 00:01:19,304
+The program executes: }
+
+19
+00:01:19,304 --> 00:01:22,496
+The program executes: h1 {
+
+20
+00:01:22,496 --> 00:01:27,038
+The program executes: color: #2563eb;
+
+21
+00:01:27,038 --> 00:01:30,108
+The program executes: }
+
+22
+00:01:30,108 --> 00:01:33,790
+The program executes: button {
+
+23
+00:01:33,790 --> 00:01:38,824
+The program executes: padding: 10px 20px;
+
+24
+00:01:38,824 --> 00:01:43,489
+The program executes: cursor: pointer;
+
+25
+00:01:43,489 --> 00:01:46,558
+The program executes: }
+
+26
+00:01:46,558 --> 00:01:50,241
+The program executes: </style>
+
+27
+00:01:50,241 --> 00:01:53,801
+The program executes: </head>
+
+28
+00:01:53,801 --> 00:01:57,238
+The program executes: <body>
+
+29
+00:01:57,238 --> 00:02:06,936
+The program calculates the value using '"card">' and stores it in '<div class'.
+
+30
+00:02:06,936 --> 00:02:12,584
+The program executes: <h1>ExplainMate Pro</h1>
+
+31
+00:02:12,584 --> 00:02:22,036
+The program calculates the value using '"message">' and stores it in '<p id'.
+
+32
+00:02:22,036 --> 00:02:27,806
+The program executes: HTML Browser Preview Test
+
+33
+00:02:27,806 --> 00:02:30,998
+The program executes: </p>
+
+34
+00:02:30,998 --> 00:02:42,660
+The program calculates the value using '"changeMessage()">' and stores it in '<button onclick'.
+
+35
+00:02:42,660 --> 00:02:46,343
+The program executes: Click Me
+
+36
+00:02:46,343 --> 00:02:50,149
+The program executes: </button>
+
+37
+00:02:50,149 --> 00:02:53,586
+The program executes: </div>
+
+38
+00:02:53,586 --> 00:02:57,269
+The program executes: <script>
+
+39
+00:02:57,269 --> 00:03:03,776
+The program calls a function to perform an operation.
+
+40
+00:03:03,776 --> 00:03:17,034
+The program calculates the value using '' and stores it in 'document.getElementById("message").textContent'.
+
+41
+00:03:17,034 --> 00:03:23,541
+The program executes: "JavaScript event is working!";
+
+42
+00:03:23,541 --> 00:03:26,610
+The program executes: }
+
+43
+00:03:26,610 --> 00:03:30,415
+The program executes: </script>
+
+44
+00:03:30,415 --> 00:03:33,975
+The program executes: </body>
+
+45
+00:03:33,975 --> 00:03:37,535
+The program executes: </html>
+

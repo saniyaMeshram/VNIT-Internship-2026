@@ -1,0 +1,236 @@
+1
+00:00:00,000 --> 00:00:10,919
+We create a reusable function called 'complex_programming_code'. It receives input_data as input.
+
+2
+00:00:10,919 --> 00:00:15,535
+The program executes: "name": "example1",
+
+3
+00:00:15,535 --> 00:00:23,415
+The program executes: "description": "This is an example description."
+
+4
+00:00:23,415 --> 00:00:26,229
+The program executes: {
+
+5
+00:00:26,229 --> 00:00:30,845
+The program executes: "name": "example2",
+
+6
+00:00:30,845 --> 00:00:38,387
+The program executes: "description": "Another example description."
+
+7
+00:00:38,387 --> 00:00:41,202
+The program executes: {
+
+8
+00:00:41,202 --> 00:00:44,016
+The program executes: 15,
+
+9
+00:00:44,016 --> 00:00:48,631
+The program executes: "name": "example3",
+
+10
+00:00:48,631 --> 00:00:56,624
+The program executes: "description": "Yet another example description."
+
+11
+00:00:56,624 --> 00:00:59,438
+The program executes: {
+
+12
+00:00:59,438 --> 00:01:02,253
+The program executes: 20
+
+13
+00:01:02,253 --> 00:01:10,471
+The program calculates the value using '[' and stores it in 'input_data'.
+
+14
+00:01:10,471 --> 00:01:16,437
+The program calls a function to perform an operation.
+
+15
+00:01:16,437 --> 00:01:23,867
+The program checks whether 'isinstance(input_data, list)' is true.
+
+16
+00:01:23,867 --> 00:01:29,271
+The program executes: for element in input_data:
+
+17
+00:01:29,271 --> 00:01:36,363
+The program checks whether 'isinstance(element, dict)' is true.
+
+18
+00:01:36,363 --> 00:01:42,329
+The program calls a function to perform an operation.
+
+19
+00:01:42,329 --> 00:01:49,083
+The program checks whether 'isinstance(value, str)' is true.
+
+20
+00:01:49,083 --> 00:01:55,388
+The program checks whether ''example' in value' is true.
+
+21
+00:01:55,388 --> 00:02:00,679
+The program displays information on the screen.
+
+22
+00:02:00,679 --> 00:02:06,645
+The program calls a function to perform an operation.
+
+23
+00:02:06,645 --> 00:02:13,399
+The program checks whether 'isinstance(value, str)' is true.
+
+24
+00:02:13,399 --> 00:02:19,704
+The program checks whether ''example' in value' is true.
+
+25
+00:02:19,704 --> 00:02:24,995
+The program displays information on the screen.
+
+26
+00:02:24,995 --> 00:02:30,961
+The program calls a function to perform an operation.
+
+27
+00:02:30,961 --> 00:02:36,364
+The program executes: for element in input_data:
+
+28
+00:02:36,364 --> 00:02:43,457
+The program checks whether 'isinstance(element, dict)' is true.
+
+29
+00:02:43,457 --> 00:02:49,423
+The program calls a function to perform an operation.
+
+30
+00:02:49,423 --> 00:02:56,177
+The program checks whether 'isinstance(value, str)' is true.
+
+31
+00:02:56,177 --> 00:03:02,482
+The program checks whether ''example' in value' is true.
+
+32
+00:03:02,482 --> 00:03:07,773
+The program displays information on the screen.
+
+33
+00:03:07,773 --> 00:03:13,739
+The program calls a function to perform an operation.
+
+34
+00:03:13,739 --> 00:03:20,493
+The program checks whether 'isinstance(value, str)' is true.
+
+35
+00:03:20,493 --> 00:03:26,798
+The program checks whether ''example' in value' is true.
+
+36
+00:03:26,798 --> 00:03:32,089
+The program displays information on the screen.
+
+37
+00:03:32,089 --> 00:03:38,055
+The program calls a function to perform an operation.
+
+38
+00:03:38,055 --> 00:03:43,458
+The program executes: for element in input_data:
+
+39
+00:03:43,458 --> 00:03:50,551
+The program checks whether 'isinstance(element, dict)' is true.
+
+40
+00:03:50,551 --> 00:03:59,219
+The previous condition was false, so we now check 'isinstance(element, int)'.
+
+41
+00:03:59,219 --> 00:04:04,847
+The program checks whether 'element > 10' is true.
+
+42
+00:04:04,847 --> 00:04:10,138
+The program displays information on the screen.
+
+43
+00:04:10,138 --> 00:04:15,542
+The program executes: for element in input_data:
+
+44
+00:04:15,542 --> 00:04:22,634
+The program checks whether 'isinstance(element, dict)' is true.
+
+45
+00:04:22,634 --> 00:04:28,601
+The program calls a function to perform an operation.
+
+46
+00:04:28,601 --> 00:04:35,355
+The program checks whether 'isinstance(value, str)' is true.
+
+47
+00:04:35,355 --> 00:04:41,659
+The program checks whether ''example' in value' is true.
+
+48
+00:04:41,659 --> 00:04:46,950
+The program displays information on the screen.
+
+49
+00:04:46,950 --> 00:04:52,916
+The program calls a function to perform an operation.
+
+50
+00:04:52,916 --> 00:04:59,671
+The program checks whether 'isinstance(value, str)' is true.
+
+51
+00:04:59,671 --> 00:05:05,975
+The program checks whether ''example' in value' is true.
+
+52
+00:05:05,975 --> 00:05:11,266
+The program displays information on the screen.
+
+53
+00:05:11,266 --> 00:05:17,232
+The program calls a function to perform an operation.
+
+54
+00:05:17,232 --> 00:05:22,636
+The program executes: for element in input_data:
+
+55
+00:05:22,636 --> 00:05:29,728
+The program checks whether 'isinstance(element, dict)' is true.
+
+56
+00:05:29,728 --> 00:05:38,396
+The previous condition was false, so we now check 'isinstance(element, int)'.
+
+57
+00:05:38,396 --> 00:05:44,025
+The program checks whether 'element > 10' is true.
+
+58
+00:05:44,025 --> 00:05:49,316
+The program displays information on the screen.
+
+59
+00:05:49,316 --> 00:05:54,720
+The program executes: for element in input_data:
+

@@ -1,156 +1,212 @@
 1
-00:00:00,000 --> 00:00:09,792
-The program calculates the value using '[5, 2, 8, 1, 3]' and stores it in 'arr'.
+00:00:00,000 --> 00:00:04,636
+The program executes: <!DOCTYPE html>
 
 2
-00:00:09,792 --> 00:00:16,280
-The program calls a function to perform an operation.
+00:00:04,636 --> 00:00:14,285
+The program calculates the value using '"en">' and stores it in '<html lang'.
 
 3
-00:00:16,280 --> 00:00:22,768
-The program calls a function to perform an operation.
+00:00:14,285 --> 00:00:17,793
+The program executes: <head>
 
 4
-00:00:22,768 --> 00:00:29,746
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:00:17,793 --> 00:00:28,194
+The program calculates the value using '"UTF-8">' and stores it in '<meta charset'.
 
 5
-00:00:29,746 --> 00:00:41,742
-The program calculates the value using 'arr[j + 1], arr[j]' and stores it in 'arr[j], arr[j + 1]'.
+00:00:28,194 --> 00:00:44,609
+The program calculates the value using '"viewport" content="width=device-width, initial-scale=1.0">' and stores it in '<meta name'.
 
 6
-00:00:41,742 --> 00:00:48,230
-The program calls a function to perform an operation.
+00:00:44,609 --> 00:00:51,125
+The program executes: <title>Student Profile</title>
 
 7
-00:00:48,230 --> 00:00:55,207
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:00:51,125 --> 00:00:54,759
+The program executes: <style>
 
 8
-00:00:55,207 --> 00:01:01,695
-The program calls a function to perform an operation.
+00:00:54,759 --> 00:00:58,268
+The program executes: body {
 
 9
-00:01:01,695 --> 00:01:08,673
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:00:58,268 --> 00:01:04,909
+The program executes: font-family: Arial, sans-serif;
 
 10
-00:01:08,673 --> 00:01:20,669
-The program calculates the value using 'arr[j + 1], arr[j]' and stores it in 'arr[j], arr[j + 1]'.
+00:01:04,909 --> 00:01:10,172
+The program executes: background: #f2f4f8;
 
 11
-00:01:20,669 --> 00:01:27,157
-The program calls a function to perform an operation.
+00:01:10,172 --> 00:01:14,182
+The program executes: margin: 0;
 
 12
-00:01:27,157 --> 00:01:34,134
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:01:14,182 --> 00:01:18,693
+The program executes: padding: 40px;
 
 13
-00:01:34,134 --> 00:01:46,131
-The program calculates the value using 'arr[j + 1], arr[j]' and stores it in 'arr[j], arr[j + 1]'.
+00:01:18,693 --> 00:01:23,830
+The program executes: text-align: center;
 
 14
-00:01:46,131 --> 00:01:52,619
-The program calls a function to perform an operation.
+00:01:23,830 --> 00:01:26,963
+The program executes: }
 
 15
-00:01:52,619 --> 00:01:59,106
-The program calls a function to perform an operation.
+00:01:26,963 --> 00:01:30,597
+The program executes: .card {
 
 16
-00:01:59,106 --> 00:02:05,594
-The program calls a function to perform an operation.
+00:01:30,597 --> 00:01:35,484
+The program executes: max-width: 500px;
 
 17
-00:02:05,594 --> 00:02:12,572
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:01:35,484 --> 00:01:39,870
+The program executes: margin: auto;
 
 18
-00:02:12,572 --> 00:02:19,060
-The program calls a function to perform an operation.
+00:01:39,870 --> 00:01:44,381
+The program executes: padding: 30px;
 
 19
-00:02:19,060 --> 00:02:26,037
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:01:44,381 --> 00:01:49,393
+The program executes: background: white;
 
 20
-00:02:26,037 --> 00:02:38,033
-The program calculates the value using 'arr[j + 1], arr[j]' and stores it in 'arr[j], arr[j + 1]'.
+00:01:49,393 --> 00:01:54,656
+The program executes: border-radius: 15px;
 
 21
-00:02:38,033 --> 00:02:44,521
+00:01:54,656 --> 00:02:01,297
 The program calls a function to perform an operation.
 
 22
-00:02:44,521 --> 00:02:51,499
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:02:01,297 --> 00:02:04,430
+The program executes: }
 
 23
-00:02:51,499 --> 00:03:03,495
-The program calculates the value using 'arr[j + 1], arr[j]' and stores it in 'arr[j], arr[j + 1]'.
+00:02:04,430 --> 00:02:07,688
+The program executes: h1 {
 
 24
-00:03:03,495 --> 00:03:09,983
-The program calls a function to perform an operation.
+00:02:07,688 --> 00:02:12,324
+The program executes: color: #2563eb;
 
 25
-00:03:09,983 --> 00:03:16,471
-The program calls a function to perform an operation.
+00:02:12,324 --> 00:02:15,457
+The program executes: }
 
 26
-00:03:16,471 --> 00:03:22,959
-The program calls a function to perform an operation.
+00:02:15,457 --> 00:02:18,590
+The program executes: p {
 
 27
-00:03:22,959 --> 00:03:29,936
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:02:18,590 --> 00:02:22,850
+The program executes: color: #555;
 
 28
-00:03:29,936 --> 00:03:41,932
-The program calculates the value using 'arr[j + 1], arr[j]' and stores it in 'arr[j], arr[j + 1]'.
+00:02:22,850 --> 00:02:27,612
+The program executes: font-size: 18px;
 
 29
-00:03:41,932 --> 00:03:48,420
-The program calls a function to perform an operation.
+00:02:27,612 --> 00:02:30,745
+The program executes: }
 
 30
-00:03:48,420 --> 00:03:55,398
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:02:30,745 --> 00:02:34,504
+The program executes: button {
 
 31
-00:03:55,398 --> 00:04:01,886
-The program calls a function to perform an operation.
+00:02:34,504 --> 00:02:39,641
+The program executes: padding: 12px 25px;
 
 32
-00:04:01,886 --> 00:04:08,373
-The program calls a function to perform an operation.
+00:02:39,641 --> 00:02:44,027
+The program executes: border: none;
 
 33
-00:04:08,373 --> 00:04:14,861
-The program calls a function to perform an operation.
+00:02:44,027 --> 00:02:49,165
+The program executes: border-radius: 8px;
 
 34
-00:04:14,861 --> 00:04:21,839
-The program checks whether 'arr[j] > arr[j + 1]' is true.
+00:02:49,165 --> 00:02:54,428
+The program executes: background: #2563eb;
 
 35
-00:04:21,839 --> 00:04:28,327
-The program calls a function to perform an operation.
+00:02:54,428 --> 00:02:58,813
+The program executes: color: white;
 
 36
-00:04:28,327 --> 00:04:34,814
-The program calls a function to perform an operation.
+00:02:58,813 --> 00:03:03,575
+The program executes: cursor: pointer;
 
 37
-00:04:34,814 --> 00:04:41,302
-The program calls a function to perform an operation.
+00:03:03,575 --> 00:03:06,708
+The program executes: }
 
 38
-00:04:41,302 --> 00:04:47,790
-The program calls a function to perform an operation.
+00:03:06,708 --> 00:03:11,219
+The program executes: button:hover {
 
 39
-00:04:47,790 --> 00:04:53,543
-The program displays the value stored in 'arr'.
+00:03:11,219 --> 00:03:16,482
+The program executes: background: #1d4ed8;
+
+40
+00:03:16,482 --> 00:03:19,614
+The program executes: }
+
+41
+00:03:19,614 --> 00:03:23,374
+The program executes: </style>
+
+42
+00:03:23,374 --> 00:03:27,008
+The program executes: </head>
+
+43
+00:03:27,008 --> 00:03:30,516
+The program executes: <body>
+
+44
+00:03:30,516 --> 00:03:40,416
+The program calculates the value using '"card">' and stores it in '<div class'.
+
+45
+00:03:40,416 --> 00:03:46,305
+The program executes: <h1>Hello, Saniya! 👋</h1>
+
+46
+00:03:46,305 --> 00:03:53,322
+The program executes: <p>Welcome to ExplainMate Pro.</p>
+
+47
+00:03:53,322 --> 00:04:00,590
+The program executes: <p>This is an HTML preview test.</p>
+
+48
+00:04:00,590 --> 00:04:13,747
+The program calculates the value using '"alert('HTML is working!')">' and stores it in '<button onclick'.
+
+49
+00:04:13,747 --> 00:04:17,883
+The program executes: Test Button
+
+50
+00:04:17,883 --> 00:04:21,767
+The program executes: </button>
+
+51
+00:04:21,767 --> 00:04:25,276
+The program executes: </div>
+
+52
+00:04:25,276 --> 00:04:28,910
+The program executes: </body>
+
+53
+00:04:28,910 --> 00:04:32,543
+The program executes: </html>
 

@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:08,706
+We create a reusable function called 'calculate_average'. It receives numbers as input.
+
+2
+00:00:08,706 --> 00:00:17,613
+The program calculates the value using '[10, 20, 30, 40, 50]' and stores it in 'numbers'.
+
+3
+00:00:17,613 --> 00:00:27,121
+The program calculates the value using 'calculate_average(numbers)' and stores it in 'average'.
+
+4
+00:00:27,121 --> 00:00:32,025
+The program checks whether 'not numbers' is true.
+
+5
+00:00:32,025 --> 00:00:39,931
+The program calculates the value using 'sum(numbers)' and stores it in 'total'.
+
+6
+00:00:39,931 --> 00:00:47,837
+The program calculates the value using 'len(numbers)' and stores it in 'count'.
+
+7
+00:00:47,837 --> 00:00:56,044
+The program calculates the value using 'total / count' and stores it in 'average'.
+
+8
+00:00:56,044 --> 00:01:01,248
+The function finishes and sends the value 30.0 back.
+
+9
+00:01:01,248 --> 00:01:05,952
+The program displays information on the screen.
+

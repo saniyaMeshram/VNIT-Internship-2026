@@ -1,0 +1,132 @@
+1
+00:00:00,000 --> 00:00:08,856
+We create a reusable function called 'fibonacci'. It receives n as input.
+
+2
+00:00:08,856 --> 00:00:16,742
+The program calculates the value using '10' and stores it in 'n'.
+
+3
+00:00:16,742 --> 00:00:22,444
+The program displays information on the screen.
+
+4
+00:00:22,444 --> 00:00:27,782
+The program checks whether 'n <= 0' is true.
+
+5
+00:00:27,782 --> 00:00:34,940
+The previous condition was false, so we now check 'n == 1'.
+
+6
+00:00:34,940 --> 00:00:42,098
+The previous condition was false, so we now check 'n == 2'.
+
+7
+00:00:42,098 --> 00:00:51,561
+The program calculates the value using '[0, 1]' and stores it in 'fib_series'.
+
+8
+00:00:51,561 --> 00:00:57,991
+The program calls a function to perform an operation.
+
+9
+00:00:57,991 --> 00:01:10,487
+The program calculates the value using 'fib_series[-1] + fib_series[-2]' and stores it in 'next_value'.
+
+10
+00:01:10,487 --> 00:01:16,917
+The program calls a function to perform an operation.
+
+11
+00:01:16,917 --> 00:01:23,347
+The program calls a function to perform an operation.
+
+12
+00:01:23,347 --> 00:01:34,629
+The program updates 'next_value' using 'fib_series[-1] + fib_series[-2]'. The new value is 1.
+
+13
+00:01:34,629 --> 00:01:41,059
+The program calls a function to perform an operation.
+
+14
+00:01:41,059 --> 00:01:47,489
+The program calls a function to perform an operation.
+
+15
+00:01:47,489 --> 00:01:58,772
+The program updates 'next_value' using 'fib_series[-1] + fib_series[-2]'. The new value is 2.
+
+16
+00:01:58,772 --> 00:02:05,202
+The program calls a function to perform an operation.
+
+17
+00:02:05,202 --> 00:02:11,632
+The program calls a function to perform an operation.
+
+18
+00:02:11,632 --> 00:02:22,915
+The program updates 'next_value' using 'fib_series[-1] + fib_series[-2]'. The new value is 3.
+
+19
+00:02:22,915 --> 00:02:29,345
+The program calls a function to perform an operation.
+
+20
+00:02:29,345 --> 00:02:35,775
+The program calls a function to perform an operation.
+
+21
+00:02:35,775 --> 00:02:47,058
+The program updates 'next_value' using 'fib_series[-1] + fib_series[-2]'. The new value is 5.
+
+22
+00:02:47,058 --> 00:02:53,488
+The program calls a function to perform an operation.
+
+23
+00:02:53,488 --> 00:02:59,918
+The program calls a function to perform an operation.
+
+24
+00:02:59,918 --> 00:03:11,200
+The program updates 'next_value' using 'fib_series[-1] + fib_series[-2]'. The new value is 8.
+
+25
+00:03:11,200 --> 00:03:17,630
+The program calls a function to perform an operation.
+
+26
+00:03:17,630 --> 00:03:24,060
+The program calls a function to perform an operation.
+
+27
+00:03:24,060 --> 00:03:35,465
+The program updates 'next_value' using 'fib_series[-1] + fib_series[-2]'. The new value is 13.
+
+28
+00:03:35,465 --> 00:03:41,894
+The program calls a function to perform an operation.
+
+29
+00:03:41,894 --> 00:03:48,324
+The program calls a function to perform an operation.
+
+30
+00:03:48,324 --> 00:03:59,729
+The program updates 'next_value' using 'fib_series[-1] + fib_series[-2]'. The new value is 21.
+
+31
+00:03:59,729 --> 00:04:06,159
+The program calls a function to perform an operation.
+
+32
+00:04:06,159 --> 00:04:12,589
+The program calls a function to perform an operation.
+
+33
+00:04:12,589 --> 00:04:22,415
+The function finishes and sends the value [0, 1, 1, 2, 3, 5, 8, 13, 21, 34] back.
+

@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:10,082
+We create a reusable function called 'is_eligible'. It receives age, income, education as input.
+
+2
+00:00:10,082 --> 00:00:17,119
+The program calculates the value using '22' and stores it in 'age'.
+
+3
+00:00:17,119 --> 00:00:24,786
+The program calculates the value using '60000' and stores it in 'income'.
+
+4
+00:00:24,786 --> 00:00:33,503
+The program calculates the value using '"Bachelor's"' and stores it in 'education'.
+
+5
+00:00:33,503 --> 00:00:41,170
+The program checks whether 'is_eligible(age, income, education)' is true.
+
+6
+00:00:41,170 --> 00:00:51,252
+The program checks whether 'age >= 18 and income > 50000 and education == "Bachelor's"' is true.
+
+7
+00:00:51,252 --> 00:00:55,663
+The function returns the result of 'True'.
+
+8
+00:00:55,663 --> 00:01:00,600
+The program displays information on the screen.
+

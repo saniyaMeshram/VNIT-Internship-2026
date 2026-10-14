@@ -15,6 +15,11 @@ try:
 except ImportError:
     edge_tts = None
 
+try:
+    import pyttsx3
+except ImportError:
+    pyttsx3 = None
+
 
 # ============================================================
 # CONFIGURATION
@@ -905,6 +910,42 @@ def generate_voice(
     )
 
 
+def generate_local_voice(text, output_file):
+    """Generate a WAV narration locally using Windows SAPI via pyttsx3."""
+    if pyttsx3 is None:
+        raise RuntimeError(
+            "pyttsx3 is not installed. Activate the backend venv and run: pip install pyttsx3"
+        )
+    if not text or not str(text).strip():
+        raise ValueError("Narration text cannot be empty.")
+
+    engine = None
+    try:
+        engine = pyttsx3.init()
+        engine.setProperty("rate", 165)
+        engine.setProperty("volume", 1.0)
+
+        voices = engine.getProperty("voices") or []
+        for voice in voices:
+            name = getattr(voice, "name", "").lower()
+            if "zira" in name or "english" in name:
+                engine.setProperty("voice", voice.id)
+                break
+
+        engine.save_to_file(str(text).strip(), output_file)
+        engine.runAndWait()
+    finally:
+        if engine is not None:
+            try:
+                engine.stop()
+            except Exception:
+                pass
+
+    if not os.path.isfile(output_file) or os.path.getsize(output_file) == 0:
+        raise RuntimeError("Local TTS did not create a valid WAV file.")
+    return output_file
+
+
 # ============================================================
 # VIDEO WRITER
 # ============================================================
@@ -1785,9 +1826,94 @@ def generate_video(
 # MAIN VIDEO GENERATOR - FAST INDUSTRY VERSION
 # ============================================================
 
+def execute_code_for_video(code, language="python"):
+    """Execute code using the selected language adapter and create
+    generic line-by-line teaching steps for languages that do not
+    expose Python-style runtime tracing."""
+
+    language_id = (language or "python").strip().lower()
+
+    if language_id in ("python", "py"):
+        from services.execution_tracker import track_execution
+        result = track_execution(code)
+        if result.get("success"):
+            return result
+        return result
+
+    adapter_map = {
+        "typescript": ("language_adapters.typescript_adapter", "execute"),
+        "javascript": ("language_adapters.javascript_adapter", "execute"),
+        "cpp": ("language_adapters.cpp_adapter", "execute"),
+        "c++": ("language_adapters.cpp_adapter", "execute"),
+        "c": ("language_adapters.c_adapter", "execute"),
+        "java": ("language_adapters.java_adapter", "execute"),
+    }
+
+    if language_id not in adapter_map:
+        raise RuntimeError(
+            f"Video execution adapter for '{language}' is not implemented."
+        )
+
+    module_name, function_name = adapter_map[language_id]
+    module = __import__(module_name, fromlist=[function_name])
+    execute_adapter = getattr(module, function_name)
+    result = execute_adapter(code)
+
+    if not result.get("success", False):
+        return result
+
+    steps = []
+    for line_number, line in enumerate(code.splitlines(), start=1):
+        if not line.strip():
+            continue
+
+        stripped = line.strip()
+        if stripped.startswith(("let ", "const ", "var ")):
+            explanation = (
+                "This line creates or updates a variable. "
+                "The value is stored for later use."
+            )
+        elif stripped.startswith("console.log"):
+            explanation = (
+                "This line prints the calculated value to the console."
+            )
+        elif stripped.startswith("function "):
+            explanation = (
+                "This line defines a reusable function."
+            )
+        elif stripped.startswith("return "):
+            explanation = (
+                "This return statement sends a value back from the function."
+            )
+        elif "=" in stripped:
+            explanation = (
+                "This line calculates or assigns a value to a variable."
+            )
+        else:
+            explanation = (
+                f"The program is executing line {line_number}: {stripped}"
+            )
+
+        steps.append({
+            "step": len(steps) + 1,
+            "type": "execution",
+            "line_number": line_number,
+            "highlight_line": line_number,
+            "code": line,
+            "message": explanation,
+            "explanation": explanation,
+            "voice": explanation,
+            "variables": {}
+        })
+
+    result["steps"] = steps
+    return result
+
+
 def generate_video(
     problem_title,
-    code
+    code,
+    language="python"
 ):
     """
     Fast and scalable video generator.
@@ -1906,8 +2032,9 @@ def generate_video(
             "1/6 Executing code..."
         )
 
-        execution_result = track_execution(
-            code
+        execution_result = execute_code_for_video(
+            code,
+            language
         )
 
         if not execution_result.get(
@@ -2127,71 +2254,38 @@ def generate_video(
             "3/6 Generating English narration..."
         )
 
+        # Use MP3 for Edge TTS, then fall back to local WAV if the
+        # online service is unavailable or returns an error.
         audio_path = os.path.join(
             temp_dir,
             "narration.mp3"
         )
 
         narration_parts = []
-
-        for index, explanation in enumerate(
-            explanations,
-            start=1
-        ):
-
-            narration_parts.append(
-                f"Step {index}. "
-                f"{explanation}"
-            )
-
-        narration_text = " ".join(
-            narration_parts
-        )
-
+        for index, explanation in enumerate(explanations, start=1):
+            narration_parts.append(f"Step {index}. {explanation}")
+        narration_text = " ".join(narration_parts)
         audio_created = False
 
         if edge_tts is not None:
-
             try:
-
-                generate_voice(
-                    narration_text,
-                    audio_path
-                )
-
-                if os.path.exists(
-                    audio_path
-                ):
-
+                generate_voice(narration_text, audio_path)
+                if os.path.isfile(audio_path) and os.path.getsize(audio_path) > 0:
                     audio_created = True
-
-                    print(
-                        "English AI narration created."
-                    )
-
+                    print("English AI narration created using Edge TTS.")
             except Exception as voice_error:
+                print("Edge TTS failed; trying local narration:", voice_error)
 
-                print(
-                    "Voice generation warning:"
-                )
-
-                print(
-                    voice_error
-                )
-
-                print(
-                    "Continuing with silent video."
-                )
-
-        else:
-
-            print(
-                "edge-tts not available."
-            )
-
-            print(
-                "Continuing with silent video."
-            )
+        if not audio_created:
+            local_audio_path = os.path.join(temp_dir, "narration.wav")
+            try:
+                generate_local_voice(narration_text, local_audio_path)
+                audio_path = local_audio_path
+                audio_created = True
+                print("English narration created locally using pyttsx3.")
+            except Exception as voice_error:
+                print("Local TTS failed:", voice_error)
+                print("WARNING: both speech methods failed; video will be silent.")
 
         # ====================================================
         # 6. CALCULATE TIMELINE

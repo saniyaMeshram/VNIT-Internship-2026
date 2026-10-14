@@ -1,84 +1,452 @@
 1
-00:00:00,000 --> 00:00:07,847
+00:00:00,000 --> 00:00:09,803
 We create a reusable function called 'binary_search'. It receives arr, target as input.
 
 2
-00:00:07,847 --> 00:00:16,463
-The program calculates the value using '[10, 20, 30, 40, 50, 60]' and stores it in 'arr'.
+00:00:09,803 --> 00:00:18,367
+We create a reusable function called 'merge_sort'. It receives arr as input.
 
 3
-00:00:16,463 --> 00:00:21,623
-The program calculates the value using '40' and stores it in 'target'.
+00:00:18,367 --> 00:00:29,298
+The program calculates the value using '[64, 34, 25, 12, 22, 11, 90]' and stores it in 'numbers'.
 
 4
-00:00:21,623 --> 00:00:29,159
-The program calculates the value using 'binary_search(arr, target)' and stores it in 'result'.
+00:00:29,298 --> 00:00:40,003
+The program calculates the value using 'merge_sort(numbers)' and stores it in 'sorted_numbers'.
 
 5
-00:00:29,159 --> 00:00:34,055
-The program calculates the value using '0' and stores it in 'left'.
+00:00:40,003 --> 00:00:45,750
+The program checks whether 'len(arr) <= 1' is true.
 
 6
-00:00:34,055 --> 00:00:39,887
-The program calculates the value using 'len(arr) - 1' and stores it in 'right'.
+00:00:45,750 --> 00:00:54,540
+The program calculates the value using 'len(arr) // 2' and stores it in 'mid'.
 
 7
-00:00:39,887 --> 00:00:45,024
-We check whether left (0) is less than or equal to right (5).
+00:00:54,540 --> 00:01:04,343
+The program calculates the value using 'merge_sort(arr[:mid])' and stores it in 'left'.
 
 8
-00:00:45,024 --> 00:00:53,088
-We find the middle of the current range. (0 + 5) // 2 = 2.
+00:01:04,343 --> 00:01:10,090
+The program checks whether 'len(arr) <= 1' is true.
 
 9
-00:00:53,088 --> 00:00:58,536
-We look at arr[2], which is 30, and compare it with the target 40.
+00:01:10,090 --> 00:01:18,880
+The program calculates the value using 'len(arr) // 2' and stores it in 'mid'.
 
 10
-00:00:58,536 --> 00:01:03,936
-The middle value is 30. We check whether 30 < 40.
+00:01:18,880 --> 00:01:28,683
+The program calculates the value using 'merge_sort(arr[:mid])' and stores it in 'left'.
 
 11
-00:01:03,936 --> 00:01:11,760
-The middle value was too small, so we ignore the left half. We move left to mid + 1 = 3.
+00:01:28,683 --> 00:01:34,430
+The program checks whether 'len(arr) <= 1' is true.
 
 12
-00:01:11,760 --> 00:01:16,776
-We check whether left (3) is less than or equal to right (5).
+00:01:34,430 --> 00:01:40,290
+The function finishes and sends the value [64] back.
 
 13
-00:01:16,776 --> 00:01:24,672
-We find the middle of the current range. (3 + 5) // 2 = 4.
+00:01:40,290 --> 00:01:50,206
+The program calculates the value using 'merge_sort(arr[mid:])' and stores it in 'right'.
 
 14
-00:01:24,672 --> 00:01:30,240
-We look at arr[4], which is 50, and compare it with the target 40.
+00:01:50,206 --> 00:01:55,953
+The program checks whether 'len(arr) <= 1' is true.
 
 15
-00:01:30,240 --> 00:01:35,760
-The middle value is 50. We check whether 50 < 40.
+00:01:55,953 --> 00:02:04,743
+The program calculates the value using 'len(arr) // 2' and stores it in 'mid'.
 
 16
-00:01:35,760 --> 00:01:43,344
-The middle value was too large, so we ignore the right half. We move right to mid - 1 = 3.
+00:02:04,743 --> 00:02:14,547
+The program calculates the value using 'merge_sort(arr[:mid])' and stores it in 'left'.
 
 17
-00:01:43,344 --> 00:01:48,336
-We check whether left (3) is less than or equal to right (3).
+00:02:14,547 --> 00:02:20,294
+The program checks whether 'len(arr) <= 1' is true.
 
 18
-00:01:48,336 --> 00:01:56,256
-We find the middle of the current range. (3 + 3) // 2 = 3.
+00:02:20,294 --> 00:02:26,153
+The function finishes and sends the value [34] back.
 
 19
-00:01:56,256 --> 00:02:01,776
-We look at arr[3], which is 40, and compare it with the target 40.
+00:02:26,153 --> 00:02:36,070
+The program calculates the value using 'merge_sort(arr[mid:])' and stores it in 'right'.
 
 20
-00:02:01,776 --> 00:02:05,688
-The function finishes and sends the value 3 back.
+00:02:36,070 --> 00:02:41,817
+The program checks whether 'len(arr) <= 1' is true.
 
 21
-00:02:05,688 --> 00:02:09,288
-The program displays the value stored in 'result'.
+00:02:41,817 --> 00:02:47,676
+The function finishes and sends the value [25] back.
+
+22
+00:02:47,676 --> 00:02:55,564
+The program calculates the value using '[]' and stores it in 'result'.
+
+23
+00:02:55,564 --> 00:03:03,227
+The program calculates the value using 'j = 0' and stores it in 'i'.
+
+24
+00:03:03,227 --> 00:03:12,242
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+25
+00:03:12,242 --> 00:03:18,665
+The program checks whether 'left[i] <= right[j]' is true.
+
+26
+00:03:18,665 --> 00:03:24,637
+The program calls a function to perform an operation.
+
+27
+00:03:24,637 --> 00:03:32,075
+The program calculates the value using '1' and stores it in 'j +'.
+
+28
+00:03:32,075 --> 00:03:41,090
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+29
+00:03:41,090 --> 00:03:47,062
+The program calls a function to perform an operation.
+
+30
+00:03:47,062 --> 00:03:53,034
+The program calls a function to perform an operation.
+
+31
+00:03:53,034 --> 00:03:59,345
+The function finishes and sends the value [25, 34] back.
+
+32
+00:03:59,345 --> 00:04:07,233
+The program calculates the value using '[]' and stores it in 'result'.
+
+33
+00:04:07,233 --> 00:04:14,895
+The program calculates the value using 'j = 0' and stores it in 'i'.
+
+34
+00:04:14,895 --> 00:04:23,910
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+35
+00:04:23,910 --> 00:04:30,333
+The program checks whether 'left[i] <= right[j]' is true.
+
+36
+00:04:30,333 --> 00:04:36,306
+The program calls a function to perform an operation.
+
+37
+00:04:36,306 --> 00:04:43,743
+The program calculates the value using '1' and stores it in 'j +'.
+
+38
+00:04:43,743 --> 00:04:52,758
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+39
+00:04:52,758 --> 00:04:59,181
+The program checks whether 'left[i] <= right[j]' is true.
+
+40
+00:04:59,181 --> 00:05:05,153
+The program calls a function to perform an operation.
+
+41
+00:05:05,153 --> 00:05:12,591
+The program calculates the value using '1' and stores it in 'j +'.
+
+42
+00:05:12,591 --> 00:05:18,563
+The program calls a function to perform an operation.
+
+43
+00:05:18,563 --> 00:05:25,324
+The function finishes and sends the value [25, 34, 64] back.
+
+44
+00:05:25,324 --> 00:05:31,071
+The program checks whether 'len(arr) <= 1' is true.
+
+45
+00:05:31,071 --> 00:05:40,875
+The program calculates the value using 'merge_sort(arr[:mid])' and stores it in 'left'.
+
+46
+00:05:40,875 --> 00:05:49,664
+The program calculates the value using 'len(arr) // 2' and stores it in 'mid'.
+
+47
+00:05:49,664 --> 00:05:55,411
+The program checks whether 'len(arr) <= 1' is true.
+
+48
+00:05:55,411 --> 00:06:05,328
+The program calculates the value using 'merge_sort(arr[mid:])' and stores it in 'right'.
+
+49
+00:06:05,328 --> 00:06:11,187
+The function finishes and sends the value [22] back.
+
+50
+00:06:11,187 --> 00:06:18,850
+The program calculates the value using 'j = 0' and stores it in 'i'.
+
+51
+00:06:18,850 --> 00:06:25,273
+The program checks whether 'left[i] <= right[j]' is true.
+
+52
+00:06:25,273 --> 00:06:32,710
+The program calculates the value using '1' and stores it in 'i +'.
+
+53
+00:06:32,710 --> 00:06:38,683
+The program calls a function to perform an operation.
+
+54
+00:06:38,683 --> 00:06:44,993
+The function finishes and sends the value [12, 22] back.
+
+55
+00:06:44,993 --> 00:06:50,740
+The program checks whether 'len(arr) <= 1' is true.
+
+56
+00:06:50,740 --> 00:07:00,544
+The program calculates the value using 'merge_sort(arr[:mid])' and stores it in 'left'.
+
+57
+00:07:00,544 --> 00:07:06,404
+The function finishes and sends the value [11] back.
+
+58
+00:07:06,404 --> 00:07:12,151
+The program checks whether 'len(arr) <= 1' is true.
+
+59
+00:07:12,151 --> 00:07:20,039
+The program calculates the value using '[]' and stores it in 'result'.
+
+60
+00:07:20,039 --> 00:07:29,053
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+61
+00:07:29,053 --> 00:07:35,026
+The program calls a function to perform an operation.
+
+62
+00:07:35,026 --> 00:07:44,041
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+63
+00:07:44,041 --> 00:07:50,013
+The program calls a function to perform an operation.
+
+64
+00:07:50,013 --> 00:07:57,901
+The program calculates the value using '[]' and stores it in 'result'.
+
+65
+00:07:57,901 --> 00:08:06,916
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+66
+00:08:06,916 --> 00:08:12,888
+The program calls a function to perform an operation.
+
+67
+00:08:12,888 --> 00:08:21,903
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+68
+00:08:21,903 --> 00:08:27,876
+The program calls a function to perform an operation.
+
+69
+00:08:27,876 --> 00:08:36,890
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+70
+00:08:36,890 --> 00:08:42,863
+The program calls a function to perform an operation.
+
+71
+00:08:42,863 --> 00:08:51,878
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+72
+00:08:51,878 --> 00:08:57,850
+The program calls a function to perform an operation.
+
+73
+00:08:57,850 --> 00:09:05,738
+The program calculates the value using '[]' and stores it in 'result'.
+
+74
+00:09:05,738 --> 00:09:13,401
+The program calculates the value using 'j = 0' and stores it in 'i'.
+
+75
+00:09:13,401 --> 00:09:22,416
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+76
+00:09:22,416 --> 00:09:28,839
+The program checks whether 'left[i] <= right[j]' is true.
+
+77
+00:09:28,839 --> 00:09:34,811
+The program calls a function to perform an operation.
+
+78
+00:09:34,811 --> 00:09:42,248
+The program calculates the value using '1' and stores it in 'j +'.
+
+79
+00:09:42,248 --> 00:09:51,263
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+80
+00:09:51,263 --> 00:09:57,686
+The program checks whether 'left[i] <= right[j]' is true.
+
+81
+00:09:57,686 --> 00:10:03,659
+The program calls a function to perform an operation.
+
+82
+00:10:03,659 --> 00:10:11,096
+The program calculates the value using '1' and stores it in 'j +'.
+
+83
+00:10:11,096 --> 00:10:20,111
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+84
+00:10:20,111 --> 00:10:26,534
+The program checks whether 'left[i] <= right[j]' is true.
+
+85
+00:10:26,534 --> 00:10:32,506
+The program calls a function to perform an operation.
+
+86
+00:10:32,506 --> 00:10:39,944
+The program calculates the value using '1' and stores it in 'j +'.
+
+87
+00:10:39,944 --> 00:10:48,958
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+88
+00:10:48,958 --> 00:10:55,382
+The program checks whether 'left[i] <= right[j]' is true.
+
+89
+00:10:55,382 --> 00:11:01,354
+The program calls a function to perform an operation.
+
+90
+00:11:01,354 --> 00:11:08,791
+The program calculates the value using '1' and stores it in 'i +'.
+
+91
+00:11:08,791 --> 00:11:17,806
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+92
+00:11:17,806 --> 00:11:24,229
+The program checks whether 'left[i] <= right[j]' is true.
+
+93
+00:11:24,229 --> 00:11:30,202
+The program calls a function to perform an operation.
+
+94
+00:11:30,202 --> 00:11:37,639
+The program calculates the value using '1' and stores it in 'i +'.
+
+95
+00:11:37,639 --> 00:11:46,654
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+96
+00:11:46,654 --> 00:11:53,077
+The program checks whether 'left[i] <= right[j]' is true.
+
+97
+00:11:53,077 --> 00:11:59,049
+The program calls a function to perform an operation.
+
+98
+00:11:59,049 --> 00:12:06,486
+The program calculates the value using '1' and stores it in 'i +'.
+
+99
+00:12:06,486 --> 00:12:15,501
+The program continues the loop while 'i < len(left) and j < len(right)' is true.
+
+100
+00:12:15,501 --> 00:12:21,474
+The program calls a function to perform an operation.
+
+101
+00:12:21,474 --> 00:12:27,446
+The program calls a function to perform an operation.
+
+102
+00:12:27,446 --> 00:12:36,010
+The function finishes and sends the value [11, 12, 22, 25, 34, 64, 90] back.
+
+103
+00:12:36,010 --> 00:12:43,898
+The program calculates the value using '25' and stores it in 'target'.
+
+104
+00:12:43,898 --> 00:12:55,618
+The program calculates the value using 'binary_search(sorted_numbers, target)' and stores it in 'index'.
+
+105
+00:12:55,618 --> 00:13:05,534
+The program calculates the value using '0, len(arr) - 1' and stores it in 'left, right'.
+
+106
+00:13:05,534 --> 00:13:12,408
+We check whether left (0) is less than or equal to right (6).
+
+107
+00:13:12,408 --> 00:13:18,944
+We find the middle of the current range. (0 + 6) // 2 = 3.
+
+108
+00:13:18,944 --> 00:13:26,381
+We look at arr[3], which is 25, and compare it with the target 25.
+
+109
+00:13:26,381 --> 00:13:31,903
+The function finishes and sends the value 3 back.
+
+110
+00:13:31,903 --> 00:13:37,199
+The program displays information on the screen.
+
+111
+00:13:37,199 --> 00:13:42,495
+The program displays information on the screen.
+
+112
+00:13:42,495 --> 00:13:47,791
+The program displays information on the screen.
+
+113
+00:13:47,791 --> 00:13:53,088
+The program displays information on the screen.
 

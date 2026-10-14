@@ -9,6 +9,7 @@ import Interview from "./pages/Interview";
 import Quiz from "./pages/Quiz";
 import Settings from "./pages/Settings";
 import Problem from "./pages/Problem";
+import AICodeGeneratorPage from "./pages/AICodeGeneratorPage";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/problem" element={<Problem />}/>
+        <Route path="/ai-code-generator" element={<AICodeGeneratorPage />} />
       </Routes>
     </MainLayout>
   );

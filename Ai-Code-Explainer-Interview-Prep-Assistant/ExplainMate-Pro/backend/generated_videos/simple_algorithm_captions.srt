@@ -1,0 +1,20 @@
+1
+00:00:00,000 --> 00:00:08,787
+We create a reusable function called 'simple_algorithm'. It receives x as input.
+
+2
+00:00:08,787 --> 00:00:18,344
+The program calculates the value using 'simple_algorithm(5)' and stores it in 'result'.
+
+3
+00:00:18,344 --> 00:00:23,068
+The program checks whether 'x > 0' is true.
+
+4
+00:00:23,068 --> 00:00:28,341
+The function returns the result of '"Positive"'.
+
+5
+00:00:28,341 --> 00:00:33,503
+The program displays information on the screen.
+

@@ -1,0 +1,200 @@
+1
+00:00:00,000 --> 00:00:06,441
+The program calls a function to perform an operation.
+
+2
+00:00:06,441 --> 00:00:18,959
+The program calculates the value using 'React.useState(0);' and stores it in 'const [count, setCount]'.
+
+3
+00:00:18,959 --> 00:00:23,699
+The function returns the result of '('.
+
+4
+00:00:23,699 --> 00:00:26,858
+The program executes: <div
+
+5
+00:00:26,858 --> 00:00:35,244
+The program calculates the value using '{{' and stores it in 'style'.
+
+6
+00:00:35,244 --> 00:00:40,227
+The program executes: minHeight: "100vh",
+
+7
+00:00:40,227 --> 00:00:44,846
+The program executes: padding: "40px",
+
+8
+00:00:44,846 --> 00:00:50,193
+The program executes: background: "#f1f5f9",
+
+9
+00:00:50,193 --> 00:00:55,297
+The program executes: fontFamily: "Arial",
+
+10
+00:00:55,297 --> 00:01:00,280
+The program executes: textAlign: "center"
+
+11
+00:01:00,280 --> 00:01:03,319
+The program executes: }}
+
+12
+00:01:03,319 --> 00:01:06,357
+The program executes: >
+
+13
+00:01:06,357 --> 00:01:09,517
+The program executes: <div
+
+14
+00:01:09,517 --> 00:01:17,903
+The program calculates the value using '{{' and stores it in 'style'.
+
+15
+00:01:17,903 --> 00:01:22,764
+The program executes: maxWidth: "500px",
+
+16
+00:01:22,764 --> 00:01:27,504
+The program executes: margin: "0 auto",
+
+17
+00:01:27,504 --> 00:01:32,122
+The program executes: padding: "30px",
+
+18
+00:01:32,122 --> 00:01:37,227
+The program executes: background: "white",
+
+19
+00:01:37,227 --> 00:01:42,453
+The program executes: borderRadius: "20px",
+
+20
+00:01:42,453 --> 00:01:48,894
+The program calls a function to perform an operation.
+
+21
+00:01:48,894 --> 00:01:51,932
+The program executes: }}
+
+22
+00:01:51,932 --> 00:01:54,971
+The program executes: >
+
+23
+00:01:54,971 --> 00:02:06,395
+The program calculates the value using '{{ color: "#2563eb" }}>' and stores it in '<h1 style'.
+
+24
+00:02:06,395 --> 00:02:11,135
+The program executes: Student Dashboard
+
+25
+00:02:11,135 --> 00:02:14,416
+The program executes: </h1>
+
+26
+00:02:14,416 --> 00:02:17,454
+The program executes: <p>
+
+27
+00:02:17,454 --> 00:02:23,288
+The program executes: Welcome to ExplainMate Pro
+
+28
+00:02:23,288 --> 00:02:26,448
+The program executes: </p>
+
+29
+00:02:26,448 --> 00:02:29,608
+The program executes: <h2>
+
+30
+00:02:29,608 --> 00:02:33,983
+The program executes: Count: {count}
+
+31
+00:02:33,983 --> 00:02:37,264
+The program executes: </h2>
+
+32
+00:02:37,264 --> 00:02:40,789
+The program executes: <button
+
+33
+00:02:40,789 --> 00:02:52,456
+The program calculates the value using '{() => setCount(count + 1)}' and stores it in 'onClick'.
+
+34
+00:02:52,456 --> 00:03:00,842
+The program calculates the value using '{{' and stores it in 'style'.
+
+35
+00:03:00,842 --> 00:03:06,068
+The program executes: padding: "12px 24px",
+
+36
+00:03:06,068 --> 00:03:10,565
+The program executes: border: "none",
+
+37
+00:03:10,565 --> 00:03:15,791
+The program executes: borderRadius: "10px",
+
+38
+00:03:15,791 --> 00:03:21,138
+The program executes: background: "#2563eb",
+
+39
+00:03:21,138 --> 00:03:25,635
+The program executes: color: "white",
+
+40
+00:03:25,635 --> 00:03:30,496
+The program executes: cursor: "pointer",
+
+41
+00:03:30,496 --> 00:03:35,115
+The program executes: fontSize: "16px"
+
+42
+00:03:35,115 --> 00:03:38,153
+The program executes: }}
+
+43
+00:03:38,153 --> 00:03:41,191
+The program executes: >
+
+44
+00:03:41,191 --> 00:03:45,566
+The program executes: Increase Count
+
+45
+00:03:45,566 --> 00:03:49,334
+The program executes: </button>
+
+46
+00:03:49,334 --> 00:03:52,737
+The program executes: </div>
+
+47
+00:03:52,737 --> 00:03:56,140
+The program executes: </div>
+
+48
+00:03:56,140 --> 00:03:59,178
+The program executes: );
+
+49
+00:03:59,178 --> 00:04:02,217
+The program executes: }
+
+50
+00:04:02,217 --> 00:04:07,199
+The program executes: export default App;
+

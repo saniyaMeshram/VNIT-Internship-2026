@@ -1,0 +1,456 @@
+1
+00:00:00,000 --> 00:00:04,586
+The program executes: import java.util.*;
+
+2
+00:00:04,586 --> 00:00:09,173
+The program executes: public class Main {
+
+3
+00:00:09,173 --> 00:00:13,760
+The program executes: static class Edge {
+
+4
+00:00:13,760 --> 00:00:18,011
+The program executes: int destination;
+
+5
+00:00:18,011 --> 00:00:21,703
+The program executes: int weight;
+
+6
+00:00:21,703 --> 00:00:27,633
+The program calls a function to perform an operation.
+
+7
+00:00:27,633 --> 00:00:37,701
+The program calculates the value using 'destination;' and stores it in 'this.destination'.
+
+8
+00:00:37,701 --> 00:00:46,651
+The program calculates the value using 'weight;' and stores it in 'this.weight'.
+
+9
+00:00:46,651 --> 00:00:49,448
+The program executes: }
+
+10
+00:00:49,448 --> 00:00:52,245
+The program executes: }
+
+11
+00:00:52,245 --> 00:00:56,944
+The program executes: static class Graph {
+
+12
+00:00:56,944 --> 00:01:02,426
+The program executes: private final int vertices;
+
+13
+00:01:02,426 --> 00:01:09,922
+The program executes: private final List<List<Edge>> adjacencyList;
+
+14
+00:01:09,922 --> 00:01:15,851
+The program calls a function to perform an operation.
+
+15
+00:01:15,851 --> 00:01:25,248
+The program calculates the value using 'vertices;' and stores it in 'this.vertices'.
+
+16
+00:01:25,248 --> 00:01:35,653
+The program calculates the value using 'new ArrayList<>();' and stores it in 'adjacencyList'.
+
+17
+00:01:35,653 --> 00:01:46,281
+The program calculates the value using '0; i < vertices; i++) {' and stores it in 'for (int i'.
+
+18
+00:01:46,281 --> 00:01:52,210
+The program calls a function to perform an operation.
+
+19
+00:01:52,210 --> 00:01:55,007
+The program executes: }
+
+20
+00:01:55,007 --> 00:01:57,804
+The program executes: }
+
+21
+00:01:57,804 --> 00:02:03,733
+The program calls a function to perform an operation.
+
+22
+00:02:03,733 --> 00:02:09,663
+The program calls a function to perform an operation.
+
+23
+00:02:09,663 --> 00:02:15,592
+The program calls a function to perform an operation.
+
+24
+00:02:15,592 --> 00:02:21,522
+The program calls a function to perform an operation.
+
+25
+00:02:21,522 --> 00:02:27,451
+The program calls a function to perform an operation.
+
+26
+00:02:27,451 --> 00:02:30,248
+The program executes: }
+
+27
+00:02:30,248 --> 00:02:36,177
+The program calls a function to perform an operation.
+
+28
+00:02:36,177 --> 00:02:46,694
+The program calculates the value using 'new int[vertices];' and stores it in 'int[] distance'.
+
+29
+00:02:46,694 --> 00:02:56,986
+The program calculates the value using 'new int[vertices];' and stores it in 'int[] parent'.
+
+30
+00:02:56,986 --> 00:03:02,915
+The program calls a function to perform an operation.
+
+31
+00:03:02,915 --> 00:03:08,845
+The program calls a function to perform an operation.
+
+32
+00:03:08,845 --> 00:03:18,354
+The program calculates the value using '' and stores it in 'PriorityQueue<int[]> pq'.
+
+33
+00:03:18,354 --> 00:03:23,053
+The program executes: new PriorityQueue<>(
+
+34
+00:03:23,053 --> 00:03:28,982
+The program calls a function to perform an operation.
+
+35
+00:03:28,982 --> 00:03:31,779
+The program executes: );
+
+36
+00:03:31,779 --> 00:03:40,729
+The program calculates the value using '0;' and stores it in 'distance[source]'.
+
+37
+00:03:40,729 --> 00:03:46,659
+The program calls a function to perform an operation.
+
+38
+00:03:46,659 --> 00:03:53,931
+The program continues the loop while '(!pq.isEmpty()) {' is true.
+
+39
+00:03:53,931 --> 00:04:03,440
+The program calculates the value using 'pq.poll();' and stores it in 'int[] current'.
+
+40
+00:04:03,440 --> 00:04:13,509
+The program calculates the value using 'current[0];' and stores it in 'int currentVertex'.
+
+41
+00:04:13,509 --> 00:04:23,801
+The program calculates the value using 'current[1];' and stores it in 'int currentDistance'.
+
+42
+00:04:23,801 --> 00:04:33,087
+The program checks whether '(currentDistance > distance[currentVertex]) {' is true.
+
+43
+00:04:33,087 --> 00:04:36,555
+The program executes: continue;
+
+44
+00:04:36,555 --> 00:04:39,352
+The program executes: }
+
+45
+00:04:39,352 --> 00:04:43,603
+The program executes: for (Edge edge :
+
+46
+00:04:43,603 --> 00:04:49,533
+The program calls a function to perform an operation.
+
+47
+00:04:49,533 --> 00:04:58,147
+The program calculates the value using '' and stores it in 'int newDistance'.
+
+48
+00:04:58,147 --> 00:05:03,964
+The program executes: currentDistance + edge.weight;
+
+49
+00:05:03,964 --> 00:05:09,782
+The program checks whether '(newDistance <' is true.
+
+50
+00:05:09,782 --> 00:05:15,488
+The program executes: distance[edge.destination]) {
+
+51
+00:05:15,488 --> 00:05:25,333
+The program calculates the value using '' and stores it in 'distance[edge.destination]'.
+
+52
+00:05:25,333 --> 00:05:29,136
+The program executes: newDistance;
+
+53
+00:05:29,136 --> 00:05:38,758
+The program calculates the value using '' and stores it in 'parent[edge.destination]'.
+
+54
+00:05:38,758 --> 00:05:42,785
+The program executes: currentVertex;
+
+55
+00:05:42,785 --> 00:05:46,253
+The program executes: pq.offer(
+
+56
+00:05:46,253 --> 00:05:49,833
+The program executes: new int[]{
+
+57
+00:05:49,833 --> 00:05:54,196
+The program executes: edge.destination,
+
+58
+00:05:54,196 --> 00:05:57,888
+The program executes: newDistance
+
+59
+00:05:57,888 --> 00:06:00,685
+The program executes: }
+
+60
+00:06:00,685 --> 00:06:03,482
+The program executes: );
+
+61
+00:06:03,482 --> 00:06:06,279
+The program executes: }
+
+62
+00:06:06,279 --> 00:06:09,076
+The program executes: }
+
+63
+00:06:09,076 --> 00:06:11,873
+The program executes: }
+
+64
+00:06:11,873 --> 00:06:17,802
+The program calls a function to perform an operation.
+
+65
+00:06:17,802 --> 00:06:20,599
+The program executes: }
+
+66
+00:06:20,599 --> 00:06:25,074
+The program executes: void printResults(
+
+67
+00:06:25,074 --> 00:06:28,766
+The program executes: int source,
+
+68
+00:06:28,766 --> 00:06:32,905
+The program executes: int[] distance,
+
+69
+00:06:32,905 --> 00:06:36,709
+The program executes: int[] parent
+
+70
+00:06:36,709 --> 00:06:39,506
+The program executes: ) {
+
+71
+00:06:39,506 --> 00:06:44,093
+The program executes: System.out.println(
+
+72
+00:06:44,093 --> 00:06:50,805
+The program executes: "Shortest paths from vertex " + source
+
+73
+00:06:50,805 --> 00:06:53,602
+The program executes: );
+
+74
+00:06:53,602 --> 00:07:04,230
+The program calculates the value using '0; i < vertices; i++) {' and stores it in 'for (int i'.
+
+75
+00:07:04,230 --> 00:07:08,593
+The program executes: System.out.print(
+
+76
+00:07:08,593 --> 00:07:13,292
+The program executes: "Vertex " + i + ": "
+
+77
+00:07:13,292 --> 00:07:16,089
+The program executes: );
+
+78
+00:07:16,089 --> 00:07:22,018
+The program checks whether '(distance[i] ==' is true.
+
+79
+00:07:22,018 --> 00:07:26,717
+The program executes: Integer.MAX_VALUE) {
+
+80
+00:07:26,717 --> 00:07:32,647
+The program calls a function to perform an operation.
+
+81
+00:07:32,647 --> 00:07:36,003
+The program executes: } else {
+
+82
+00:07:36,003 --> 00:07:40,366
+The program executes: System.out.print(
+
+83
+00:07:40,366 --> 00:07:49,987
+The program calculates the value using '" + distance[i]' and stores it in '"Distance'.
+
+84
+00:07:49,987 --> 00:07:52,784
+The program executes: );
+
+85
+00:07:52,784 --> 00:07:57,147
+The program executes: System.out.print(
+
+86
+00:07:57,147 --> 00:08:04,978
+The program calculates the value using '"' and stores it in '", Path'.
+
+87
+00:08:04,978 --> 00:08:07,775
+The program executes: );
+
+88
+00:08:07,775 --> 00:08:13,705
+The program calls a function to perform an operation.
+
+89
+00:08:13,705 --> 00:08:19,634
+The program calls a function to perform an operation.
+
+90
+00:08:19,634 --> 00:08:22,431
+The program executes: }
+
+91
+00:08:22,431 --> 00:08:25,228
+The program executes: }
+
+92
+00:08:25,228 --> 00:08:28,025
+The program executes: }
+
+93
+00:08:28,025 --> 00:08:33,954
+The program calls a function to perform an operation.
+
+94
+00:08:33,954 --> 00:08:39,995
+The program checks whether '(vertex == -1) {' is true.
+
+95
+00:08:39,995 --> 00:08:43,240
+The program executes: return;
+
+96
+00:08:43,240 --> 00:08:46,037
+The program executes: }
+
+97
+00:08:46,037 --> 00:08:51,966
+The program calls a function to perform an operation.
+
+98
+00:08:51,966 --> 00:08:57,895
+The program calls a function to perform an operation.
+
+99
+00:08:57,895 --> 00:09:00,692
+The program executes: }
+
+100
+00:09:00,692 --> 00:09:03,489
+The program executes: }
+
+101
+00:09:03,489 --> 00:09:09,419
+The program calls a function to perform an operation.
+
+102
+00:09:09,419 --> 00:09:19,040
+The program calculates the value using 'new Graph(6);' and stores it in 'Graph graph'.
+
+103
+00:09:19,040 --> 00:09:24,969
+The program calls a function to perform an operation.
+
+104
+00:09:24,969 --> 00:09:30,899
+The program calls a function to perform an operation.
+
+105
+00:09:30,899 --> 00:09:36,828
+The program calls a function to perform an operation.
+
+106
+00:09:36,828 --> 00:09:42,757
+The program calls a function to perform an operation.
+
+107
+00:09:42,757 --> 00:09:48,687
+The program calls a function to perform an operation.
+
+108
+00:09:48,687 --> 00:09:54,616
+The program calls a function to perform an operation.
+
+109
+00:09:54,616 --> 00:10:00,546
+The program calls a function to perform an operation.
+
+110
+00:10:00,546 --> 00:10:06,475
+The program calls a function to perform an operation.
+
+111
+00:10:06,475 --> 00:10:12,404
+The program calls a function to perform an operation.
+
+112
+00:10:12,404 --> 00:10:18,334
+The program calls a function to perform an operation.
+
+113
+00:10:18,334 --> 00:10:21,131
+The program executes: }
+
+114
+00:10:21,131 --> 00:10:23,927
+The program executes: }
+

@@ -33,10 +33,13 @@ def validate(code: str) -> dict:
     }
 
 
-def execute(code: str) -> dict:
+def execute(code: str, input_data: str = "") -> dict:
     """
     Execute Python code using the existing
     ExplainMate Python execution service.
+
+    input_data contains the values entered by
+    the user in the ExplainMate Input box.
     """
 
     validation = validate(code)
@@ -49,7 +52,7 @@ def execute(code: str) -> dict:
             "return_code": -1
         }
 
-    return execute_python(code)
+    return execute_python(code, input_data)
 
 
 def track(code: str) -> dict:
@@ -92,7 +95,7 @@ def explain(code: str, execution_result: dict) -> dict:
     )
 
 
-def detect(code: str) -> list:
+def detect(code: str, input_data: str = "") -> list:
     """
     Detect programming concepts from Python code.
     """

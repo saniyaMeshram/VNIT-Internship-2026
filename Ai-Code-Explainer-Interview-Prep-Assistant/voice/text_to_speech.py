@@ -1,52 +1,53 @@
+
 import os
 import tempfile
+import uuid
 import pyttsx3
 
 
 def text_to_speech(text: str) -> str:
-    """
-    Convert explanation text into a voice audio file.
-
-    Returns:
-        Path of generated WAV audio file.
-    """
+    """Convert explanation text into a WAV audio file."""
 
     if not text or not text.strip():
         raise ValueError("Text for speech cannot be empty.")
 
     output_path = os.path.join(
         tempfile.gettempdir(),
-        "explainmate_voice.wav"
+        f"explainmate_voice_{uuid.uuid4().hex}.wav"
     )
 
-    engine = pyttsx3.init()
+    engine = None
 
-    # Voice speed
-    engine.setProperty("rate", 165)
+    try:
+        engine = pyttsx3.init()
+        engine.setProperty("rate", 165)
+        engine.setProperty("volume", 1.0)
 
-    # Volume
-    engine.setProperty("volume", 1.0)
+        voices = engine.getProperty("voices") or []
 
-    # Try to select an English voice
-    voices = engine.getProperty("voices")
+        for voice in voices:
+            voice_name = getattr(voice, "name", "").lower()
 
-    for voice in voices:
-        voice_name = voice.name.lower()
+            if "english" in voice_name or "zira" in voice_name:
+                engine.setProperty("voice", voice.id)
+                break
 
-        if "english" in voice_name or "zira" in voice_name:
-            engine.setProperty("voice", voice.id)
-            break
+        engine.save_to_file(text.strip(), output_path)
+        engine.runAndWait()
 
-    engine.save_to_file(
-        text,
-        output_path
-    )
+        if not os.path.isfile(output_path):
+            raise RuntimeError("Voice audio file was not generated.")
 
-    engine.runAndWait()
+        if os.path.getsize(output_path) == 0:
+            raise RuntimeError("Generated voice audio file is empty.")
 
-    if not os.path.exists(output_path):
-        raise RuntimeError(
-            "Voice audio file was not generated."
-        )
+        return output_path
 
-    return output_path
+    except Exception:
+        if os.path.exists(output_path):
+            os.remove(output_path)
+        raise
+
+    finally:
+        if engine is not None:
+            engine.stop()

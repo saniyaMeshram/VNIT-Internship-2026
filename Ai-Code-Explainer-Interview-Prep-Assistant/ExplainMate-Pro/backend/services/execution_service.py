@@ -3,7 +3,7 @@ import tempfile
 import os
 
 
-def execute_python(code: str):
+def execute_python(code: str, input_data: str = ""):
 
     file_path = None
 
@@ -20,12 +20,14 @@ def execute_python(code: str):
 
         result = subprocess.run(
             ["python", file_path],
+            input=input_data,
             capture_output=True,
             text=True,
             timeout=5
         )
 
         return {
+            "success": result.returncode == 0,
             "output": result.stdout,
             "error": result.stderr,
             "return_code": result.returncode
@@ -34,6 +36,7 @@ def execute_python(code: str):
     except subprocess.TimeoutExpired:
 
         return {
+            "success": False,
             "output": "",
             "error": "Program took too long to execute.",
             "return_code": -1
@@ -42,6 +45,7 @@ def execute_python(code: str):
     except Exception as e:
 
         return {
+            "success": False,
             "output": "",
             "error": str(e),
             "return_code": -1

@@ -1,0 +1,552 @@
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  GitBranch,
+  Pause,
+  Play,
+  RotateCcw,
+  Workflow,
+} from "lucide-react";
+
+function getStepText(step, index) {
+  if (typeof step === "string") return step;
+  if (!step || typeof step !== "object") return `Execution step ${index + 1}`;
+
+  return (
+    step.explanation ||
+    step.description ||
+    step.message ||
+    step.code ||
+    step.line ||
+    step.title ||
+    `Execution step ${index + 1}`
+  );
+}
+
+function buildGraph(code, executionSteps) {
+  const source = code || "";
+
+  // Prefer real execution steps supplied by the existing editor.
+  if (Array.isArray(executionSteps) && executionSteps.length > 0) {
+    const nodes = executionSteps.slice(0, 80).map((step, index) => ({
+      id: index,
+      label: `Step ${index + 1}`,
+      detail: getStepText(step, index),
+      kind: "step",
+      value:
+        step && typeof step === "object"
+          ? step.variables || step.state || null
+          : null,
+    }));
+
+    return {
+      title: "Execution flow",
+      subtitle: "Following the steps supplied by the existing analyzer.",
+      nodes,
+      edges: nodes.slice(1).map((node, index) => ({
+        from: index,
+        to: node.id,
+        label: "next",
+      })),
+      mode: "steps",
+    };
+  }
+
+  // A dedicated recursion visualization for simple factorial examples.
+  const factorialMatch = source.match(
+    /factorial\s*\(\s*(\d+)\s*\)/
+  );
+  const factorialAssignment = source.match(
+    /(?:number|n)\s*=\s*(\d+)/
+  );
+  const factorialCall = source.match(
+    /factorial\s*\(\s*(?:number|n)\s*\)/
+  );
+
+  if (
+    /factorial/i.test(source) &&
+    /factorial\s*\(\s*\w+\s*-\s*1\s*\)/.test(source) &&
+    /return\s+1\b/.test(source)
+  ) {
+    const start = Number(
+      factorialMatch?.[1] ||
+      (factorialCall ? factorialAssignment?.[1] : null) ||
+      factorialAssignment?.[1] ||
+      4
+    );
+
+    const n = Math.min(Math.max(start, 0), 7);
+    const nodes = [];
+    const edges = [];
+
+    for (let value = n; value >= 0; value--) {
+      nodes.push({
+        id: nodes.length,
+        label: `factorial(${value})`,
+        detail:
+          value === 0
+            ? "Base case: n is 0, so return 1."
+            : `Call factorial(${value - 1}) and wait for its result.`,
+        kind: value === 0 ? "base" : "call",
+        value: { n: value },
+      });
+
+      if (value !== n) {
+        edges.push({
+          from: nodes.length - 2,
+          to: nodes.length - 1,
+          label: "recursive call",
+        });
+      }
+    }
+
+    let result = 1;
+
+    for (let value = 0; value <= n; value++) {
+      if (value > 0) result *= value;
+
+      nodes.push({
+        id: nodes.length,
+        label: `return ${result}`,
+        detail:
+          value === 0
+            ? "The base case returns 1."
+            : `${value} × ${result / value} = ${result}. Return to the waiting call.`,
+        kind: "return",
+        value: { result },
+      });
+    }
+
+    // Connect the base case to the return phase, then connect
+    // each return to the next return value.
+    edges.push({
+      from: n,
+      to: n + 1,
+      label: "base case returns",
+    });
+
+    for (let i = n + 1; i < nodes.length - 1; i++) {
+      edges.push({
+        from: i,
+        to: i + 1,
+        label: "return value",
+      });
+    }
+
+    return {
+      title: "Factorial recursion",
+      subtitle: "Recursive calls descend to the base case, then return values unwind.",
+      nodes,
+      edges,
+      mode: "factorial",
+    };
+  }
+
+  // General source-structure graph. This is a structural preview,
+  // not a claim that every line executes.
+  const lines = source
+    .split("\n")
+    .map((line, index) => ({
+      text: line.trim(),
+      line: index + 1,
+    }))
+    .filter(({ text }) => text && !text.startsWith("#"))
+    .slice(0, 35);
+
+  const nodes = lines.map(({ text, line }, index) => {
+    const isCondition = /\b(if|else|elif|switch|case)\b/.test(text);
+    const isLoop = /\b(for|while|do)\b/.test(text);
+    const isFunction = /\b(def|function|func)\b/.test(text);
+    const isReturn = /\breturn\b/.test(text);
+    const isCall = /\w+\s*\(.*\)/.test(text);
+
+    return {
+      id: index,
+      label: `Line ${line}`,
+      detail: text,
+      kind: isCondition
+        ? "condition"
+        : isLoop
+        ? "loop"
+        : isFunction
+        ? "function"
+        : isReturn
+        ? "return"
+        : isCall
+        ? "call"
+        : "step",
+      value: null,
+    };
+  });
+
+  return {
+    title: "Code structure",
+    subtitle:
+      "Structural preview only. Run or analyze your code for execution-specific values.",
+    nodes,
+    edges: nodes.slice(1).map((node, index) => ({
+      from: index,
+      to: node.id,
+      label: "next line",
+    })),
+    mode: "structure",
+  };
+}
+
+const NODE_COLORS = {
+  step: "#334155",
+  call: "#2563eb",
+  base: "#15803d",
+  return: "#7c3aed",
+  condition: "#b45309",
+  loop: "#0e7490",
+  function: "#4338ca",
+};
+
+export default function ConnectedLogicGraph({
+  code = "",
+  steps = [],
+  language = "Python",
+}) {
+  const graph = useMemo(
+    () => buildGraph(code, steps),
+    [code, steps]
+  );
+
+  const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    setCurrent(0);
+    setPlaying(false);
+  }, [code, steps]);
+
+  useEffect(() => {
+    if (!playing || graph.nodes.length < 2) return undefined;
+
+    const timer = setInterval(() => {
+      setCurrent((previous) => {
+        if (previous >= graph.nodes.length - 1) {
+          setPlaying(false);
+          return previous;
+        }
+
+        return previous + 1;
+      });
+    }, 1100);
+
+    return () => clearInterval(timer);
+  }, [playing, graph.nodes.length]);
+
+  const activeNode = graph.nodes[current];
+
+  const positions = useMemo(() => {
+    const width = 960;
+    const nodeWidth = 190;
+    const nodeHeight = 76;
+    const gapX = 90;
+    const gapY = 62;
+
+    return graph.nodes.map((node, index) => {
+      // Keep the call sequence readable vertically. Longer graphs
+      // wrap across rows so the canvas can scroll horizontally.
+      const column = Math.floor(index / 8);
+      const row = index % 8;
+
+      return {
+        ...node,
+        x: column * (nodeWidth + gapX) + 30,
+        y: row * (nodeHeight + gapY) + 28,
+        width: nodeWidth,
+        height: nodeHeight,
+      };
+    });
+  }, [graph.nodes]);
+
+  const graphWidth = Math.max(
+    960,
+    ...positions.map((node) => node.x + node.width + 40)
+  );
+  const graphHeight = Math.max(
+    250,
+    ...positions.map((node) => node.y + node.height + 40)
+  );
+
+  if (!code.trim()) {
+    return (
+      <section className="rounded-2xl border border-slate-700 bg-slate-950 p-6 text-slate-200">
+        <Workflow size={26} className="mb-3 text-blue-400" />
+        <h2 className="text-lg font-bold">Connected Logic Graph</h2>
+        <p className="mt-2 text-sm text-slate-400">
+          Add code to the editor to explore its logic visually.
+        </p>
+      </section>
+    );
+  }
+
+  return (
+    <section className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 text-slate-100 shadow-xl">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 p-4">
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl bg-blue-500/15 p-2 text-blue-400">
+            <GitBranch size={22} />
+          </div>
+          <div>
+            <h2 className="font-bold">Connected Logic Graph</h2>
+            <p className="text-xs text-slate-400">
+              {language} · {graph.nodes.length} visual nodes
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setCurrent(0);
+            setPlaying(false);
+          }}
+          className="flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm hover:bg-slate-800"
+        >
+          <RotateCcw size={15} /> Reset
+        </button>
+      </header>
+
+      <div className="border-b border-slate-800 p-4">
+        <h3 className="font-semibold">{graph.title}</h3>
+        <p className="mt-1 text-sm text-slate-400">
+          {graph.subtitle}
+        </p>
+      </div>
+
+      <div className="overflow-auto bg-slate-900/70 p-3">
+        <svg
+          viewBox={`0 0 ${graphWidth} ${graphHeight}`}
+          width={graphWidth}
+          height={graphHeight}
+          role="img"
+          aria-label="Connected code logic graph"
+          className="max-w-none"
+        >
+          <defs>
+            <marker
+              id="logic-arrow"
+              markerWidth="8"
+              markerHeight="8"
+              refX="6"
+              refY="3"
+              orient="auto"
+            >
+              <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
+            </marker>
+            <marker
+              id="active-arrow"
+              markerWidth="8"
+              markerHeight="8"
+              refX="6"
+              refY="3"
+              orient="auto"
+            >
+              <path d="M0,0 L0,6 L6,3 z" fill="#60a5fa" />
+            </marker>
+          </defs>
+
+          {graph.edges.map((edge, index) => {
+            const from = positions[edge.from];
+            const to = positions[edge.to];
+            if (!from || !to) return null;
+
+            const isActive =
+              current === edge.from || current === edge.to;
+
+            const x1 = from.x + from.width / 2;
+            const y1 = from.y + from.height / 2;
+            const x2 = to.x + to.width / 2;
+            const y2 = to.y + to.height / 2;
+
+            const sameColumn = Math.abs(x1 - x2) < 5;
+            const path = sameColumn
+              ? `M ${x1} ${from.y + from.height} L ${x2} ${to.y - 7}`
+              : `M ${from.x + from.width} ${y1} C ${from.x + from.width + 45} ${y1}, ${to.x - 45} ${y2}, ${to.x - 7} ${y2}`;
+
+            return (
+              <g key={`${edge.from}-${edge.to}-${index}`}>
+                <path
+                  d={path}
+                  fill="none"
+                  stroke={isActive ? "#60a5fa" : "#475569"}
+                  strokeWidth={isActive ? 3 : 1.7}
+                  markerEnd={
+                    isActive
+                      ? "url(#active-arrow)"
+                      : "url(#logic-arrow)"
+                  }
+                />
+                <text
+                  x={(x1 + x2) / 2}
+                  y={(y1 + y2) / 2 - 7}
+                  fill="#94a3b8"
+                  fontSize="10"
+                  textAnchor="middle"
+                >
+                  {edge.label}
+                </text>
+              </g>
+            );
+          })}
+
+          {positions.map((node, index) => {
+            const active = index === current;
+            const visited = index < current;
+            const color = NODE_COLORS[node.kind] || NODE_COLORS.step;
+
+            return (
+              <g
+                key={node.id}
+                onClick={() => {
+                  setCurrent(index);
+                  setPlaying(false);
+                }}
+                style={{ cursor: "pointer" }}
+              >
+                <rect
+                  x={node.x}
+                  y={node.y}
+                  width={node.width}
+                  height={node.height}
+                  rx="13"
+                  fill={active ? "#172554" : "#0f172a"}
+                  stroke={
+                    active
+                      ? "#60a5fa"
+                      : visited
+                      ? "#22c55e"
+                      : color
+                  }
+                  strokeWidth={active ? 3 : 1.5}
+                />
+
+                <circle
+                  cx={node.x + 15}
+                  cy={node.y + 16}
+                  r="4"
+                  fill={active ? "#60a5fa" : color}
+                />
+
+                <text
+                  x={node.x + node.width / 2}
+                  y={node.y + 29}
+                  fill="#f8fafc"
+                  fontSize="13"
+                  fontWeight="600"
+                  textAnchor="middle"
+                >
+                  {node.label.slice(0, 24)}
+                </text>
+
+                <text
+                  x={node.x + node.width / 2}
+                  y={node.y + 51}
+                  fill="#cbd5e1"
+                  fontSize="10"
+                  textAnchor="middle"
+                >
+                  {node.kind.toUpperCase()}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div className="border-t border-slate-800 p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-sm font-semibold">
+            Execution step {current + 1} of {graph.nodes.length}
+          </span>
+          <span className="rounded-full bg-blue-500/15 px-3 py-1 text-xs text-blue-300">
+            {activeNode?.kind || "step"}
+          </span>
+        </div>
+
+        <div className="h-1.5 overflow-hidden rounded-full bg-slate-800">
+          <div
+            className="h-full rounded-full bg-blue-500 transition-all"
+            style={{
+              width: `${
+                graph.nodes.length > 1
+                  ? (current / (graph.nodes.length - 1)) * 100
+                  : 100
+              }%`,
+            }}
+          />
+        </div>
+
+        <div className="mt-4 rounded-xl border border-slate-700 bg-slate-900 p-4">
+          <h3 className="font-semibold text-blue-300">
+            What is happening?
+          </h3>
+          <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-200">
+            {activeNode?.detail || "Select a graph node to inspect it."}
+          </p>
+
+          {activeNode?.value && (
+            <pre className="mt-3 overflow-auto rounded-lg bg-slate-950 p-3 text-xs text-emerald-300">
+              {JSON.stringify(activeNode.value, null, 2)}
+            </pre>
+          )}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={current === 0}
+            onClick={() => {
+              setPlaying(false);
+              setCurrent((value) => Math.max(0, value - 1));
+            }}
+            className="flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm disabled:opacity-40"
+          >
+            <ArrowLeft size={16} /> Previous
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (current >= graph.nodes.length - 1) setCurrent(0);
+              setPlaying((value) => !value);
+            }}
+            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500"
+          >
+            {playing ? <Pause size={16} /> : <Play size={16} />}
+            {playing ? "Pause" : "Play"}
+          </button>
+
+          <button
+            type="button"
+            disabled={current >= graph.nodes.length - 1}
+            onClick={() => {
+              setPlaying(false);
+              setCurrent((value) =>
+                Math.min(graph.nodes.length - 1, value + 1)
+              );
+            }}
+            className="flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm disabled:opacity-40"
+          >
+            Next <ArrowRight size={16} />
+          </button>
+        </div>
+
+        <p className="mt-4 text-xs leading-5 text-slate-500">
+          Note: factorial recursion is visualized with call and return
+          stages. Other code currently uses a structural preview unless
+          the existing analyzer provides execution steps. This preview
+          does not claim to execute arbitrary code or determine every
+          runtime branch.
+        </p>
+      </div>
+    </section>
+  );
+}

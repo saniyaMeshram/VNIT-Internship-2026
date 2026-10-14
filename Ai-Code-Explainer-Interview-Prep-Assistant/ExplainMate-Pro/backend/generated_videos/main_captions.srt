@@ -1,0 +1,88 @@
+1
+00:00:00,000 --> 00:00:04,690
+The program executes: #include <iostream>
+
+2
+00:00:04,690 --> 00:00:09,153
+The program executes: #include <vector>
+
+3
+00:00:09,153 --> 00:00:13,958
+The program executes: #include <algorithm>
+
+4
+00:00:13,958 --> 00:00:18,077
+The program executes: #include <map>
+
+5
+00:00:18,077 --> 00:00:22,882
+The program executes: using namespace std;
+
+6
+00:00:22,882 --> 00:00:28,946
+The program calls a function to perform an operation.
+
+7
+00:00:28,946 --> 00:00:41,417
+The program calculates the value using '{5, 2, 8, 2, 9, 1, 5, 7, 2};' and stores it in 'vector<int> numbers'.
+
+8
+00:00:41,417 --> 00:00:47,481
+The program calls a function to perform an operation.
+
+9
+00:00:47,481 --> 00:00:52,744
+The program executes: map<int, int> frequency;
+
+10
+00:00:52,744 --> 00:00:58,808
+The program calls a function to perform an operation.
+
+11
+00:00:58,808 --> 00:01:03,499
+The program executes: frequency[value]++;
+
+12
+00:01:03,499 --> 00:01:06,360
+The program executes: }
+
+13
+00:01:06,360 --> 00:01:11,737
+The program executes: cout << "Sorted array: ";
+
+14
+00:01:11,737 --> 00:01:17,801
+The program calls a function to perform an operation.
+
+15
+00:01:17,801 --> 00:01:22,721
+The program executes: cout << value << " ";
+
+16
+00:01:22,721 --> 00:01:25,581
+The program executes: }
+
+17
+00:01:25,581 --> 00:01:31,188
+The program executes: cout << "\n\nFrequency:\n";
+
+18
+00:01:31,188 --> 00:01:37,252
+The program calls a function to perform an operation.
+
+19
+00:01:37,252 --> 00:01:45,718
+The program executes: cout << pair.first << " -> " << pair.second << endl;
+
+20
+00:01:45,718 --> 00:01:48,579
+The program executes: }
+
+21
+00:01:48,579 --> 00:01:53,155
+The function returns the result of '0;'.
+
+22
+00:01:53,155 --> 00:01:56,016
+The program executes: }
+

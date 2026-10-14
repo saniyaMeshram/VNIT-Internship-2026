@@ -1,0 +1,8 @@
+1
+00:00:00,000 --> 00:00:13,866
+We create a reusable function called 'find_second_largest_distinct'. It receives n, numbers as input.
+
+2
+00:00:13,866 --> 00:00:22,103
+The program checks whether '__name__ == "__main__"' is true.
+

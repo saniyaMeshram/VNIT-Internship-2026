@@ -1,0 +1,101 @@
+﻿from fastapi import FastAPI
+
+from fastapi.middleware.cors import CORSMiddleware
+
+from fastapi.responses import FileResponse
+
+from pydantic import BaseModel
+
+import os
+
+import sqlite3
+
+
+
+from services.video_service import generate_video
+
+from services.ollama_service import explain_code
+
+
+
+from services.execution_tracker import track_execution
+
+from services.explanation_engine import explain_execution
+
+from services.concept_detector import detect_concepts
+from services.logic_graph_builder import build_logic_graph
+
+
+
+from language_adapters.language_registry import (
+
+    get_language,
+
+    get_supported_languages
+
+)
+
+
+
+from language_adapters.python_adapter import (
+
+    execute as execute_python_adapter
+
+)
+
+
+
+from language_adapters.cpp_adapter import (
+
+    execute as execute_cpp_adapter
+
+)
+
+
+
+from language_adapters.c_adapter import (
+
+    execute as execute_c_adapter
+
+)
+
+
+
+from language_adapters.java_adapter import (
+
+    execute as execute_java_adapter
+
+)
+
+from language_adapters.javascript_adapter import (
+
+    execute as execute_javascript_adapter
+
+)
+
+from language_adapters.typescript_adapter import (
+
+    execute as execute_typescript_adapter
+
+)
+
+
+
+# Optional adapters. These are loaded dynamically so one missing optional
+
+# adapter does not prevent the API from starting.
+
+def execute_optional_adapter(module_name: str, code: str):
+    """Load and execute an optional language adapter safely."""
+    try:
+        module = __import__(module_name, fromlist=["execute"])
+        execute_fn = getattr(module, "execute")
+        return execute_fn(code)
+    except Exception as exc:
+        return {
+            "success": False,
+            "output": "",
+            "error": str(exc),
+            "return_code": -1,
+            "steps": [],
+        }

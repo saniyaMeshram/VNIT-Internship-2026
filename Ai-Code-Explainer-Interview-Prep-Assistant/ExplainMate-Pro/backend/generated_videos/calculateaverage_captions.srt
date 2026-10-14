@@ -1,0 +1,176 @@
+1
+00:00:00,000 --> 00:00:04,744
+The program executes: interface Student {
+
+2
+00:00:04,744 --> 00:00:08,564
+The program executes: id: number;
+
+3
+00:00:08,564 --> 00:00:12,614
+The program executes: name: string;
+
+4
+00:00:12,614 --> 00:00:17,012
+The program executes: marks: number[];
+
+5
+00:00:17,012 --> 00:00:19,905
+The program executes: }
+
+6
+00:00:19,905 --> 00:00:26,039
+The program calls a function to perform an operation.
+
+7
+00:00:26,039 --> 00:00:36,107
+The program calculates the value using 'values.reduce(' and stores it in 'const total'.
+
+8
+00:00:36,107 --> 00:00:46,292
+The program calculates the value using '> sum + value,' and stores it in '(sum, value)'.
+
+9
+00:00:46,292 --> 00:00:49,185
+The program executes: 0
+
+10
+00:00:49,185 --> 00:00:52,078
+The program executes: );
+
+11
+00:00:52,078 --> 00:00:59,022
+The function returns the result of 'total / values.length;'.
+
+12
+00:00:59,022 --> 00:01:01,915
+The program executes: }
+
+13
+00:01:01,915 --> 00:01:08,049
+The program calls a function to perform an operation.
+
+14
+00:01:08,049 --> 00:01:16,844
+The function returns the result of 'students.reduce((topper, student) => {'.
+
+15
+00:01:16,844 --> 00:01:29,806
+The program calculates the value using 'calculateAverage(topper.marks);' and stores it in 'const topperAverage'.
+
+16
+00:01:29,806 --> 00:01:42,999
+The program calculates the value using 'calculateAverage(student.marks);' and stores it in 'const studentAverage'.
+
+17
+00:01:42,999 --> 00:01:50,869
+The function returns the result of 'studentAverage > topperAverage'.
+
+18
+00:01:50,869 --> 00:01:54,457
+The program executes: ? student
+
+19
+00:01:54,457 --> 00:01:58,044
+The program executes: : topper;
+
+20
+00:01:58,044 --> 00:02:00,938
+The program executes: });
+
+21
+00:02:00,938 --> 00:02:03,831
+The program executes: }
+
+22
+00:02:03,831 --> 00:02:14,015
+The program calculates the value using '[' and stores it in 'const students: Student[]'.
+
+23
+00:02:14,015 --> 00:02:16,908
+The program executes: {
+
+24
+00:02:16,908 --> 00:02:20,149
+The program executes: id: 1,
+
+25
+00:02:20,149 --> 00:02:23,852
+The program executes: name: "A",
+
+26
+00:02:23,852 --> 00:02:28,597
+The program executes: marks: [80, 85, 90]
+
+27
+00:02:28,597 --> 00:02:31,490
+The program executes: },
+
+28
+00:02:31,490 --> 00:02:34,384
+The program executes: {
+
+29
+00:02:34,384 --> 00:02:37,624
+The program executes: id: 2,
+
+30
+00:02:37,624 --> 00:02:41,328
+The program executes: name: "B",
+
+31
+00:02:41,328 --> 00:02:46,072
+The program executes: marks: [92, 95, 88]
+
+32
+00:02:46,072 --> 00:02:48,966
+The program executes: },
+
+33
+00:02:48,966 --> 00:02:51,859
+The program executes: {
+
+34
+00:02:51,859 --> 00:02:55,099
+The program executes: id: 3,
+
+35
+00:02:55,099 --> 00:02:58,803
+The program executes: name: "C",
+
+36
+00:02:58,803 --> 00:03:03,548
+The program executes: marks: [75, 82, 79]
+
+37
+00:03:03,548 --> 00:03:06,441
+The program executes: }
+
+38
+00:03:06,441 --> 00:03:09,334
+The program executes: ];
+
+39
+00:03:09,334 --> 00:03:20,213
+The program calculates the value using 'getTopper(students);' and stores it in 'const topper'.
+
+40
+00:03:20,213 --> 00:03:26,347
+The program calls a function to perform an operation.
+
+41
+00:03:26,347 --> 00:03:30,281
+The program executes: console.log(
+
+42
+00:03:30,281 --> 00:03:34,101
+The program executes: "Average:",
+
+43
+00:03:34,101 --> 00:03:40,234
+The program calls a function to perform an operation.
+
+44
+00:03:40,234 --> 00:03:43,127
+The program executes: );
+

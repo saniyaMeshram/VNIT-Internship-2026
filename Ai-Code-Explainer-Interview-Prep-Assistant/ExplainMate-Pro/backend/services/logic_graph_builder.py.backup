@@ -1,0 +1,149 @@
+
+import ast
+from collections import defaultdict
+from typing import Any
+
+
+CONDITION_TYPES = (ast.If, ast.While, ast.For, ast.IfExp)
+
+
+def _safe_value(value: Any) -> str:
+    """Convert a value into a JSON-friendly display string."""
+    try:
+        result = repr(value)
+    except Exception:
+        result = str(type(value).__name__)
+
+    return result[:200]
+
+
+def _line_kind(source_line: str) -> str:
+    """Classify a source line for graph visualization."""
+    stripped = source_line.strip()
+
+    if not stripped:
+        return "statement"
+
+    if stripped.startswith("def "):
+        return "function"
+
+    if stripped.startswith(("if ", "elif ", "else:", "match ")):
+        return "condition"
+
+    if stripped.startswith(("for ", "while ")):
+        return "loop"
+
+    if stripped.startswith("return"):
+        return "return"
+
+    if stripped.startswith(("break", "continue")):
+        return "loop_control"
+
+    return "statement"
+
+
+def build_logic_graph(
+    code: str,
+    execution_result: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Build a connected graph from source code and existing execution steps.
+
+    This function is additive: it does not execute code or modify the
+    supplied execution result.
+    """
+    execution_result = execution_result or {}
+    steps = execution_result.get("steps") or []
+
+    source_lines = code.splitlines()
+    visit_counts = defaultdict(int)
+    nodes = []
+    edges = []
+
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        tree = None
+
+    conditions = {}
+    functions = {}
+
+    if tree is not None:
+        for item in ast.walk(tree):
+            if isinstance(item, CONDITION_TYPES):
+                conditions[item.lineno] = {
+                    "kind": (
+                        "loop"
+                        if isinstance(item, (ast.For, ast.While))
+                        else "condition"
+                    ),
+                    "expression": ast.get_source_segment(code, item.test)
+                    if isinstance(item, (ast.If, ast.While, ast.IfExp))
+                    else ast.get_source_segment(code, item.iter),
+                }
+
+            elif isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                functions[item.lineno] = item.name
+
+    previous_node_id = None
+
+    for index, step in enumerate(steps):
+        line_number = step.get("line_number")
+        if not isinstance(line_number, int) or line_number < 1:
+            continue
+
+        if line_number > len(source_lines):
+            continue
+
+        visit_counts[line_number] += 1
+        node_id = f"step-{step.get('step', index + 1)}"
+        source_line = step.get("code") or source_lines[line_number - 1]
+        kind = _line_kind(source_line)
+
+        condition_info = conditions.get(line_number, {})
+        if condition_info:
+            kind = condition_info["kind"]
+
+        variables = step.get("variables") or {}
+        if not isinstance(variables, dict):
+            variables = {}
+
+        nodes.append({
+            "id": node_id,
+            "step": step.get("step", index + 1),
+            "line_number": line_number,
+            "code": source_line,
+            "kind": kind,
+            "label": source_line.strip()[:100] or f"Line {line_number}",
+            "visit": visit_counts[line_number],
+            "condition": condition_info.get("expression"),
+            "function": functions.get(line_number),
+            "variables": {
+                str(name): _safe_value(value)
+                for name, value in variables.items()
+            },
+            "explanation": step.get("explanation", ""),
+        })
+
+        if previous_node_id is not None:
+            edges.append({
+                "id": f"{previous_node_id}->{node_id}",
+                "source": previous_node_id,
+                "target": node_id,
+                "type": "execution",
+                "label": "next",
+            })
+
+        previous_node_id = node_id
+
+    return {
+        "version": 1,
+        "nodes": nodes,
+        "edges": edges,
+        "metadata": {
+            "node_count": len(nodes),
+            "edge_count": len(edges),
+            "execution_success": execution_result.get("success"),
+            "execution_error": execution_result.get("error", ""),
+        },
+    }

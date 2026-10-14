@@ -1,0 +1,56 @@
+1
+00:00:00,000 --> 00:00:06,755
+The program executes: import React, { useState } from "react";
+
+2
+00:00:06,755 --> 00:00:12,530
+The program calls a function to perform an operation.
+
+3
+00:00:12,530 --> 00:00:23,209
+The program calculates the value using 'useState(85);' and stores it in 'const [marks, setMarks]'.
+
+4
+00:00:23,209 --> 00:00:27,459
+The function returns the result of '('.
+
+5
+00:00:27,459 --> 00:00:30,401
+The program executes: <div>
+
+6
+00:00:30,401 --> 00:00:35,086
+The program executes: <h1>Student Card</h1>
+
+7
+00:00:35,086 --> 00:00:40,643
+The program executes: <p>Student marks: {marks}</p>
+
+8
+00:00:40,643 --> 00:00:52,084
+The program calculates the value using '{() => setMarks(marks + 5)}>' and stores it in '<button onClick'.
+
+9
+00:00:52,084 --> 00:00:56,007
+The program executes: Increase Marks
+
+10
+00:00:56,007 --> 00:00:59,385
+The program executes: </button>
+
+11
+00:00:59,385 --> 00:01:02,436
+The program executes: </div>
+
+12
+00:01:02,436 --> 00:01:05,160
+The program executes: );
+
+13
+00:01:05,160 --> 00:01:07,884
+The program executes: }
+
+14
+00:01:07,884 --> 00:01:13,224
+The program executes: export default StudentCard;
+

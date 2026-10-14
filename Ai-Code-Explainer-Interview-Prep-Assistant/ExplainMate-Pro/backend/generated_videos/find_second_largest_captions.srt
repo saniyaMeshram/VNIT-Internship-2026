@@ -1,0 +1,132 @@
+1
+00:00:00,000 --> 00:00:09,521
+We create a reusable function called 'find_second_largest'. It receives arr as input.
+
+2
+00:00:09,521 --> 00:00:19,154
+The program calculates the value using '[3, 1, 4, 4, 5, 5, 2]' and stores it in 'arr'.
+
+3
+00:00:19,154 --> 00:00:29,460
+The program calculates the value using 'find_second_largest(arr)' and stores it in 'result'.
+
+4
+00:00:29,460 --> 00:00:35,061
+The program checks whether 'len(arr) < 2' is true.
+
+5
+00:00:35,061 --> 00:00:45,030
+The program calculates the value using 'second = float('-inf')' and stores it in 'first'.
+
+6
+00:00:45,030 --> 00:00:49,175
+The program executes: for num in arr:
+
+7
+00:00:49,175 --> 00:00:54,664
+The program checks whether 'num > first' is true.
+
+8
+00:00:54,664 --> 00:01:02,057
+The program updates 'second' using 'first'. The new value is -inf.
+
+9
+00:01:02,057 --> 00:01:09,114
+The program updates 'first' using 'num'. The new value is -inf.
+
+10
+00:01:09,114 --> 00:01:13,258
+The program executes: for num in arr:
+
+11
+00:01:13,258 --> 00:01:18,747
+The program checks whether 'num > first' is true.
+
+12
+00:01:18,747 --> 00:01:27,932
+The previous condition was false, so we now check 'num > second and num != first'.
+
+13
+00:01:27,932 --> 00:01:35,102
+The program updates 'second' using 'num'. The new value is -inf.
+
+14
+00:01:35,102 --> 00:01:39,246
+The program executes: for num in arr:
+
+15
+00:01:39,246 --> 00:01:44,735
+The program checks whether 'num > first' is true.
+
+16
+00:01:44,735 --> 00:01:51,792
+The program updates 'second' using 'first'. The new value is 1.
+
+17
+00:01:51,792 --> 00:01:58,513
+The program updates 'first' using 'num'. The new value is 3.
+
+18
+00:01:58,513 --> 00:02:02,658
+The program executes: for num in arr:
+
+19
+00:02:02,658 --> 00:02:08,146
+The program checks whether 'num > first' is true.
+
+20
+00:02:08,146 --> 00:02:17,332
+The previous condition was false, so we now check 'num > second and num != first'.
+
+21
+00:02:17,332 --> 00:02:21,476
+The program executes: for num in arr:
+
+22
+00:02:21,476 --> 00:02:26,965
+The program checks whether 'num > first' is true.
+
+23
+00:02:26,965 --> 00:02:34,022
+The program updates 'second' using 'first'. The new value is 3.
+
+24
+00:02:34,022 --> 00:02:40,743
+The program updates 'first' using 'num'. The new value is 4.
+
+25
+00:02:40,743 --> 00:02:44,888
+The program executes: for num in arr:
+
+26
+00:02:44,888 --> 00:02:50,377
+The program checks whether 'num > first' is true.
+
+27
+00:02:50,377 --> 00:02:59,562
+The previous condition was false, so we now check 'num > second and num != first'.
+
+28
+00:02:59,562 --> 00:03:03,707
+The program executes: for num in arr:
+
+29
+00:03:03,707 --> 00:03:09,195
+The program checks whether 'num > first' is true.
+
+30
+00:03:09,195 --> 00:03:18,381
+The previous condition was false, so we now check 'num > second and num != first'.
+
+31
+00:03:18,381 --> 00:03:22,525
+The program executes: for num in arr:
+
+32
+00:03:22,525 --> 00:03:31,599
+The function returns the result of 'second if second != float('-inf') else None'.
+
+33
+00:03:31,599 --> 00:03:36,864
+The program displays information on the screen.
+

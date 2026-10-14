@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:04,351
+The program executes: public class Main {
+
+2
+00:00:04,351 --> 00:00:09,976
+The program calls a function to perform an operation.
+
+3
+00:00:09,976 --> 00:00:17,406
+The program calculates the value using '10;' and stores it in 'int a'.
+
+4
+00:00:17,406 --> 00:00:24,835
+The program calculates the value using '20;' and stores it in 'int b'.
+
+5
+00:00:24,835 --> 00:00:32,795
+The program calculates the value using 'a + b;' and stores it in 'int sum'.
+
+6
+00:00:32,795 --> 00:00:38,421
+The program calls a function to perform an operation.
+
+7
+00:00:38,421 --> 00:00:41,074
+The program executes: }
+
+8
+00:00:41,074 --> 00:00:43,728
+The program executes: }
+
