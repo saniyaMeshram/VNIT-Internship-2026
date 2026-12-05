@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:08,053
+We create a reusable function called 'count'. It receives n as input.
+
+2
+00:00:08,053 --> 00:00:16,923
+The program calculates the value using 'count(2)' and stores it in 'result'.
+
+3
+00:00:16,923 --> 00:00:22,058
+The program checks whether 'n == 0' is true.
+
+4
+00:00:22,058 --> 00:00:28,361
+The function returns the result of '1 + count(n - 1)'.
+
+5
+00:00:28,361 --> 00:00:33,496
+The program checks whether 'n == 0' is true.
+
+6
+00:00:33,496 --> 00:00:39,799
+The function returns the result of '1 + count(n - 1)'.
+
+7
+00:00:39,799 --> 00:00:44,934
+The program checks whether 'n == 0' is true.
+
+8
+00:00:44,934 --> 00:00:49,486
+The function returns the result of '0'.
+
+9
+00:00:49,486 --> 00:00:54,972
+The program displays information on the screen.
+

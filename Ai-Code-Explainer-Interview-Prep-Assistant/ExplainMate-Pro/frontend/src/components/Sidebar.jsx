@@ -37,21 +37,7 @@ const menus = [
     icon: Brain,
     path: "/interview",
   },
-  {
-    title: "Quiz",
-    icon: Bug,
-    path: "/quiz",
-  },
-  {
-    title: "History",
-    icon: History,
-    path: "/history",
-  },
-  {
-    title: "Settings",
-    icon: Settings,
-    path: "/settings",
-  },
+
 ];
 
 function Sidebar() {

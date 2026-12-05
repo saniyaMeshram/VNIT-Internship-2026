@@ -1,212 +1,64 @@
 1
-00:00:00,000 --> 00:00:04,636
-The program executes: <!DOCTYPE html>
+00:00:00,000 --> 00:00:09,635
+The program calculates the value using '[10, 25, 8, 40, 15]' and stores it in 'numbers'.
 
 2
-00:00:04,636 --> 00:00:14,285
-The program calculates the value using '"en">' and stores it in '<html lang'.
+00:00:09,635 --> 00:00:18,285
+The program calculates the value using 'numbers[0]' and stores it in 'largest'.
 
 3
-00:00:14,285 --> 00:00:17,793
-The program executes: <head>
+00:00:18,285 --> 00:00:22,775
+The program executes: for num in numbers:
 
 4
-00:00:17,793 --> 00:00:28,194
-The program calculates the value using '"UTF-8">' and stores it in '<meta charset'.
+00:00:22,775 --> 00:00:28,359
+The program checks whether 'num > largest' is true.
 
 5
-00:00:28,194 --> 00:00:44,609
-The program calculates the value using '"viewport" content="width=device-width, initial-scale=1.0">' and stores it in '<meta name'.
+00:00:28,359 --> 00:00:32,848
+The program executes: for num in numbers:
 
 6
-00:00:44,609 --> 00:00:51,125
-The program executes: <title>Student Profile</title>
+00:00:32,848 --> 00:00:38,432
+The program checks whether 'num > largest' is true.
 
 7
-00:00:51,125 --> 00:00:54,759
-The program executes: <style>
+00:00:38,432 --> 00:00:45,331
+The program updates 'largest' using 'num'. The new value is 10.
 
 8
-00:00:54,759 --> 00:00:58,268
-The program executes: body {
+00:00:45,331 --> 00:00:49,820
+The program executes: for num in numbers:
 
 9
-00:00:58,268 --> 00:01:04,909
-The program executes: font-family: Arial, sans-serif;
+00:00:49,820 --> 00:00:55,404
+The program checks whether 'num > largest' is true.
 
 10
-00:01:04,909 --> 00:01:10,172
-The program executes: background: #f2f4f8;
+00:00:55,404 --> 00:00:59,894
+The program executes: for num in numbers:
 
 11
-00:01:10,172 --> 00:01:14,182
-The program executes: margin: 0;
+00:00:59,894 --> 00:01:05,478
+The program checks whether 'num > largest' is true.
 
 12
-00:01:14,182 --> 00:01:18,693
-The program executes: padding: 40px;
+00:01:05,478 --> 00:01:12,376
+The program updates 'largest' using 'num'. The new value is 25.
 
 13
-00:01:18,693 --> 00:01:23,830
-The program executes: text-align: center;
+00:01:12,376 --> 00:01:16,865
+The program executes: for num in numbers:
 
 14
-00:01:23,830 --> 00:01:26,963
-The program executes: }
+00:01:16,865 --> 00:01:22,450
+The program checks whether 'num > largest' is true.
 
 15
-00:01:26,963 --> 00:01:30,597
-The program executes: .card {
+00:01:22,450 --> 00:01:26,939
+The program executes: for num in numbers:
 
 16
-00:01:30,597 --> 00:01:35,484
-The program executes: max-width: 500px;
-
-17
-00:01:35,484 --> 00:01:39,870
-The program executes: margin: auto;
-
-18
-00:01:39,870 --> 00:01:44,381
-The program executes: padding: 30px;
-
-19
-00:01:44,381 --> 00:01:49,393
-The program executes: background: white;
-
-20
-00:01:49,393 --> 00:01:54,656
-The program executes: border-radius: 15px;
-
-21
-00:01:54,656 --> 00:02:01,297
-The program calls a function to perform an operation.
-
-22
-00:02:01,297 --> 00:02:04,430
-The program executes: }
-
-23
-00:02:04,430 --> 00:02:07,688
-The program executes: h1 {
-
-24
-00:02:07,688 --> 00:02:12,324
-The program executes: color: #2563eb;
-
-25
-00:02:12,324 --> 00:02:15,457
-The program executes: }
-
-26
-00:02:15,457 --> 00:02:18,590
-The program executes: p {
-
-27
-00:02:18,590 --> 00:02:22,850
-The program executes: color: #555;
-
-28
-00:02:22,850 --> 00:02:27,612
-The program executes: font-size: 18px;
-
-29
-00:02:27,612 --> 00:02:30,745
-The program executes: }
-
-30
-00:02:30,745 --> 00:02:34,504
-The program executes: button {
-
-31
-00:02:34,504 --> 00:02:39,641
-The program executes: padding: 12px 25px;
-
-32
-00:02:39,641 --> 00:02:44,027
-The program executes: border: none;
-
-33
-00:02:44,027 --> 00:02:49,165
-The program executes: border-radius: 8px;
-
-34
-00:02:49,165 --> 00:02:54,428
-The program executes: background: #2563eb;
-
-35
-00:02:54,428 --> 00:02:58,813
-The program executes: color: white;
-
-36
-00:02:58,813 --> 00:03:03,575
-The program executes: cursor: pointer;
-
-37
-00:03:03,575 --> 00:03:06,708
-The program executes: }
-
-38
-00:03:06,708 --> 00:03:11,219
-The program executes: button:hover {
-
-39
-00:03:11,219 --> 00:03:16,482
-The program executes: background: #1d4ed8;
-
-40
-00:03:16,482 --> 00:03:19,614
-The program executes: }
-
-41
-00:03:19,614 --> 00:03:23,374
-The program executes: </style>
-
-42
-00:03:23,374 --> 00:03:27,008
-The program executes: </head>
-
-43
-00:03:27,008 --> 00:03:30,516
-The program executes: <body>
-
-44
-00:03:30,516 --> 00:03:40,416
-The program calculates the value using '"card">' and stores it in '<div class'.
-
-45
-00:03:40,416 --> 00:03:46,305
-The program executes: <h1>Hello, Saniya! 👋</h1>
-
-46
-00:03:46,305 --> 00:03:53,322
-The program executes: <p>Welcome to ExplainMate Pro.</p>
-
-47
-00:03:53,322 --> 00:04:00,590
-The program executes: <p>This is an HTML preview test.</p>
-
-48
-00:04:00,590 --> 00:04:13,747
-The program calculates the value using '"alert('HTML is working!')">' and stores it in '<button onclick'.
-
-49
-00:04:13,747 --> 00:04:17,883
-The program executes: Test Button
-
-50
-00:04:17,883 --> 00:04:21,767
-The program executes: </button>
-
-51
-00:04:21,767 --> 00:04:25,276
-The program executes: </div>
-
-52
-00:04:25,276 --> 00:04:28,910
-The program executes: </body>
-
-53
-00:04:28,910 --> 00:04:32,543
-The program executes: </html>
+00:01:26,939 --> 00:01:32,085
+The program displays information on the screen.
 

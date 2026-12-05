@@ -5,9 +5,9 @@ const languages = [
   { name: "Java", icon: "☕", color: "bg-orange-600" },
   { name: "C++", icon: "⚙️", color: "bg-purple-600" },
   { name: "JavaScript", icon: "🟨", color: "bg-yellow-500 text-black" },
-  { name: "Go", icon: "🐹", color: "bg-cyan-600" },
-  { name: "Rust", icon: "🦀", color: "bg-red-600" },
-  { name: "PHP", icon: "🐘", color: "bg-indigo-600" },
+  { name: "HTML", icon: "🐹", color: "bg-cyan-600" },
+  { name: "CSS", icon: "🦀", color: "bg-red-600" },
+  { name: "TypeScrips", icon: "🐘", color: "bg-indigo-600" },
   { name: "SQL", icon: "🗄️", color: "bg-green-600" },
 ];
 
